@@ -63,15 +63,15 @@ Se houver dúvida entre "mais completo" e "mais simples", escolha o mais simples
 
 ### 0.3 PostgreSQL ([contracts.md §1.1](contracts.md#11-banco-de-dados-postgresql))
 
-- [ ] Criar `.env.example` com `POSTGRES_DB=ticketo`, `POSTGRES_USER=ticketo`, `POSTGRES_PASSWORD=ticketo`, `POSTGRES_HOST=localhost`, `POSTGRES_PORT=5432`
-- [ ] Copiar para `.env`
-- [ ] Criar `docker-compose.yml`:
-  - [ ] Serviço `db` com a imagem `postgres:17`
-  - [ ] `environment` com `POSTGRES_DB`, `POSTGRES_USER` e `POSTGRES_PASSWORD` vindos do `.env`
-  - [ ] Porta `${POSTGRES_PORT:-5432}:5432`
-  - [ ] Volume nomeado `pgdata` em `/var/lib/postgresql/data`
-  - [ ] `healthcheck` com `pg_isready`
-- [ ] `docker compose up -d` e conferir com `docker compose ps` (status `healthy`)
+- [x] Criar `.env.example` com `POSTGRES_DB=ticketo`, `POSTGRES_USER=ticketo`, `POSTGRES_PASSWORD=ticketo`, `POSTGRES_HOST=localhost`, `POSTGRES_PORT=5432`
+- [x] Copiar para `.env`
+- [x] Criar `docker-compose.yml`:
+- [x] Serviço `db` com a imagem `postgres:17`
+- [x] `environment` com `POSTGRES_DB`, `POSTGRES_USER` e `POSTGRES_PASSWORD` vindos do `.env`
+- [x] Porta `${POSTGRES_PORT:-5432}:5432`
+- [x] Volume nomeado `pgdata` em `/var/lib/postgresql/data`
+- [x] `healthcheck` com `pg_isready`
+- [x] `docker compose up -d` e conferir com `docker compose ps` (status `healthy`)
 
 **Pronto quando:** o venv está ativo, o Django importa e o Postgres responde no Docker.
 
@@ -81,7 +81,7 @@ Se houver dúvida entre "mais completo" e "mais simples", escolha o mais simples
 
 ### 1.1 Projeto e apps
 
-- [ ] `django-admin startproject config .` (o `manage.py` fica na raiz)
+- [x] `django-admin startproject config .` (o `manage.py` fica na raiz)
 - [ ] `python manage.py startapp accounts` e `python manage.py startapp tickets`
 - [ ] Apagar `admin.py` e `tests.py` dos dois apps
 - [ ] Criar `tickets/fixtures/` (o JSON vem na Fase 2)
