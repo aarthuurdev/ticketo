@@ -1,0 +1,44 @@
+{% load static %}
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}{% endblock %} · Ticketo</title>
+
+    <link rel="stylesheet" href="{% static "css/style.css" %}">
+
+    <link rel="icon" href="{% static 'assets/icons/favicon.ico' %}" sizes="48x48" />
+    <link rel="icon" href="{% static 'assets/icons/favicon.svg' %}" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="{% static 'assets/icons/apple-touch-icon.png' %}" />
+    <link rel="manifest" href="{% static 'assets/icons/site.webmanifest' %}" />
+    <meta name="theme-color" content="#4a2fbf" />
+
+    {# Compartilhamento (Open Graph / Twitter). og:image precisa de URL absoluta. #}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ticketo" />
+    <meta
+      property="og:title"
+      content="{% block og_title %}Ticketo — chamados de suporte{% endblock %}"
+    />
+    <meta
+      property="og:description"
+      content="Abra, acompanhe e resolva chamados de suporte em um só lugar."
+    />
+    <meta
+      property="og:image"
+      content="{{ request.scheme }}://{{ request.get_host }}{% static 'assets/og/og-image.png' %}"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Logo do Ticketo ao lado de um chamado em andamento com comentários."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    {% block body %}{% endblock %}
+  </body>
+</html>

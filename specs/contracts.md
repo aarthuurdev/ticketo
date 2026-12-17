@@ -6,7 +6,7 @@ Convenção: código (models, campos, views, nomes de rota) em inglês; textos e
 
 ---
 
-## 1. Configuração (`config/settings.py`)
+## 1. Configuração (`core/settings.py`)
 
 | Configuração          | Valor                                                                 |
 | --------------------- | --------------------------------------------------------------------- |
@@ -42,7 +42,7 @@ DATABASES = {
 ```
 
 - Driver: `psycopg[binary]` (psycopg 3).
-- Em desenvolvimento o banco roda pelo `docker-compose.yml` na raiz: um serviço `db` com a imagem `postgres:17`, as variáveis `POSTGRES_DB`, `POSTGRES_USER` e `POSTGRES_PASSWORD`, a porta `5432` publicada e um volume nomeado para os dados.
+- Em desenvolvimento o banco roda pelo `compose.yml` na raiz: um serviço `db` com a imagem `postgres:17`, as variáveis `POSTGRES_DB`, `POSTGRES_USER` e `POSTGRES_PASSWORD`, a porta `5432` publicada e um volume nomeado para os dados.
 - O Docker Compose lê o arquivo `.env` (copiado de `.env.example`). Os valores padrão do `settings.py` são os mesmos do `.env.example`, então em desenvolvimento não é preciso exportar nada para o Django. Se mudar o `.env`, exporte as mesmas variáveis no terminal antes de rodar o Django.
 - `.env` nunca vai para o git; `.env.example` vai.
 
@@ -193,7 +193,7 @@ As telas de usuários e de categorias são só para atendentes.
 
 ### 5.1 Mapa
 
-`config/urls.py` declara o redirect da raiz, `contas/login/` e `contas/logout/` (views prontas do Django, sem incluir `django.contrib.auth.urls`, que traria rotas de senha sem template), inclui `accounts.urls` em `chamados/usuarios/` e `tickets.urls` na raiz. Não há rota `admin/`.
+`core/urls.py` declara o redirect da raiz, `contas/login/` e `contas/logout/` (views prontas do Django, sem incluir `django.contrib.auth.urls`, que traria rotas de senha sem template), inclui `accounts.urls` em `chamados/usuarios/` e `tickets.urls` na raiz. Não há rota `admin/`.
 
 | Método    | URL                            | Nome                    | View                            | Acesso                       |
 | --------- | ------------------------------ | ----------------------- | ------------------------------- | ---------------------------- |
@@ -234,7 +234,7 @@ Em `tickets/urls.py`, as rotas de categoria vêm antes de `chamados/<int:pk>/`. 
 
 #### `login` / `logout`
 
-Views prontas do Django (`auth_views.LoginView` e `auth_views.LogoutView`). Template: `registration/login.html`. Logout só aceita POST (padrão do Django 5). Conta inativa não entra.
+Views prontas do Django (`auth_views.LoginView` e `auth_views.LogoutView`). Template: `registration/login.html`, escrito por nós (não o do Django). Não há página de registro: o app `accounts` só tem a tela de login, que usa a `LoginView` do Django, e a gestão de usuários feita por atendentes. Logout só aceita POST (padrão do Django 5). Conta inativa não entra.
 
 #### `tickets:list`
 

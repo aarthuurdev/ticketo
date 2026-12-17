@@ -19,7 +19,7 @@ Se houver dúvida entre "mais completo" e "mais simples", escolha o mais simples
 - [x] Assets de marca prontos (`static/assets/logo`, `static/assets/icons`, `static/assets/og`)
 - [x] CSS completo (`static/css/style.css`)
 - [x] `README.md` e `AGENTS.md` escritos
-- [ ] Nenhum código Django ainda (sem `manage.py`, `config/`, apps ou `templates/`)
+- [x] Projeto Django `core/` criado, com os apps `accounts` e `tickets` (Fases 0 e 1.1 prontas; 1.2 pronta)
 - [ ] Projeto ainda não é um repositório git
 
 ---
@@ -65,7 +65,7 @@ Se houver dúvida entre "mais completo" e "mais simples", escolha o mais simples
 
 - [x] Criar `.env.example` com `POSTGRES_DB=ticketo`, `POSTGRES_USER=ticketo`, `POSTGRES_PASSWORD=ticketo`, `POSTGRES_HOST=localhost`, `POSTGRES_PORT=5432`
 - [x] Copiar para `.env`
-- [x] Criar `docker-compose.yml`:
+- [x] Criar `compose.yml`:
 - [x] Serviço `db` com a imagem `postgres:17`
 - [x] `environment` com `POSTGRES_DB`, `POSTGRES_USER` e `POSTGRES_PASSWORD` vindos do `.env`
 - [x] Porta `${POSTGRES_PORT:-5432}:5432`
@@ -81,12 +81,12 @@ Se houver dúvida entre "mais completo" e "mais simples", escolha o mais simples
 
 ### 1.1 Projeto e apps
 
-- [x] `django-admin startproject config .` (o `manage.py` fica na raiz)
+- [x] `django-admin startproject core .` (o `manage.py` fica na raiz)
 - [x] `python manage.py startapp accounts` e `python manage.py startapp tickets`
 - [x] Apagar `admin.py` e `tests.py` dos dois apps
 - [ ] Criar `tickets/fixtures/` (o JSON vem na Fase 2)
 
-### 1.2 `config/settings.py` ([contracts.md §1](contracts.md#1-configuração-configsettingspy))
+### 1.2 `core/settings.py` ([contracts.md §1](contracts.md#1-configuração-coresettingspy))
 
 - [x] Remover `django.contrib.admin` de `INSTALLED_APPS`; adicionar `accounts` e `tickets`
 - [x] `DATABASES` com PostgreSQL lendo `POSTGRES_*` de `os.environ` (padrões iguais ao `.env.example`)
@@ -96,17 +96,17 @@ Se houver dúvida entre "mais completo" e "mais simples", escolha o mais simples
 - [x] `STATICFILES_DIRS = [BASE_DIR / "static"]`
 - [x] `LOGIN_URL = "login"`, `LOGIN_REDIRECT_URL = "tickets:list"`, `LOGOUT_REDIRECT_URL = "login"`
 - [x] Confirmar os context processors `request` e `messages` (padrão)
-- [x] `config/urls.py`: remover a rota `admin/` e o import do admin
+- [x] `core/urls.py`: remover a rota `admin/` e o import do admin
 - [x] `python manage.py migrate` (cria as tabelas do `auth` e `sessions` no Postgres)
 
 ### 1.3 Layout base ([interfaces.md §3](interfaces.md#3-layout-base-basehtml))
 
 - [ ] Criar `templates/` com `partials/`, `registration/`, `accounts/` e `tickets/`
-- [ ] `templates/base.html`:
-  - [ ] `{% load static %}`, `<html lang="pt-br">`, `<meta charset>`, `<meta name="viewport">`
-  - [ ] `<title>{% block title %}{% endblock %} · Ticketo</title>`
-  - [ ] Ícones e metadados de [interfaces.md §6](interfaces.md#6-marca-logo-ícones-e-metadados) colados no `<head>`
-  - [ ] `<link rel="stylesheet" href="{% static 'css/style.css' %}">`
+- [x] `templates/base.html`:
+  - [x] `{% load static %}`, `<html lang="pt-br">`, `<meta charset>`, `<meta name="viewport">`
+  - [x] `<title>{% block title %}{% endblock %} · Ticketo</title>`
+  - [x] Ícones e metadados de [interfaces.md §6](interfaces.md#6-marca-logo-ícones-e-metadados) colados no `<head>`
+  - [x] `<link rel="stylesheet" href="{% static 'css/style.css' %}">`
   - [ ] Header `.site-header > .container` com `.brand` (símbolo 28×28, `alt=""`) + "Ticketo", link para `tickets:list`
   - [ ] `.site-nav`: "Chamados" e "Novo chamado" (logado); "Usuários" e "Categorias" (só `is_staff`); `aria-current="page"` no link ativo
   - [ ] `.nav-user`: nome (`.nav-user__name`) e `.badge--staff` "Atendente" se `is_staff`
@@ -114,7 +114,7 @@ Se houver dúvida entre "mais completo" e "mais simples", escolha o mais simples
   - [ ] Anônimo vê só o logo e "Entrar"
   - [ ] `<main class="site-main"><div class="container">` com `{% include "partials/_messages.html" %}` + `{% block content %}`
 - [ ] `partials/_messages.html`: `.messages` com `.message.message--{{ message.tags }}`
-- [ ] Rota temporária (`TemplateView` com `base.html`) para conferir o layout
+- [x] Rota temporária (`TemplateView` com `base.html`) para conferir o layout
 
 **Pronto quando:** o `runserver` mostra o header com logo, o CSS e o favicon, conectado ao Postgres.
 
@@ -159,7 +159,7 @@ Se houver dúvida entre "mais completo" e "mais simples", escolha o mais simples
 
 ### 3.1 Login e logout
 
-- [ ] `config/urls.py`: `contas/login/` (`LoginView`, name `login`) e `contas/logout/` (`LogoutView`, name `logout`), sem incluir `django.contrib.auth.urls`
+- [ ] `core/urls.py`: `contas/login/` (`LoginView`, name `login`) e `contas/logout/` (`LogoutView`, name `logout`), sem incluir `django.contrib.auth.urls`
 - [ ] `registration/login.html`: `.auth > .ticket.auth-card`, erro geral (`.errorlist.nonfield`), `<input type="hidden" name="next">`, rodapé "Não tem conta? Peça a um atendente."
 
 ### 3.2 Área do atendente
@@ -171,7 +171,7 @@ Se houver dúvida entre "mais completo" e "mais simples", escolha o mais simples
 - [ ] `accounts/forms.py`:
   - [ ] `UserCreateForm(UserCreationForm)`: `username`, `email` (obrigatório), `is_staff` (rótulo "Atendente")
   - [ ] `UserUpdateForm(ModelForm)`: `username`, `email`, `is_staff` ("Atendente"), `is_active` ("Conta ativa")
-- [ ] `accounts/urls.py` (`app_name = "accounts"`), incluído em `chamados/usuarios/` no `config/urls.py`
+- [ ] `accounts/urls.py` (`app_name = "accounts"`), incluído em `chamados/usuarios/` no `core/urls.py`
 - [ ] `UserListView`: `User.objects.order_by("username")`, contexto `users`
 - [ ] `UserCreateView`: "Usuário <username> cadastrado.", redirect para a lista, sem fazer `login()` do usuário novo
 - [ ] `UserUpdateView`: ao editar a si mesmo, `is_staff` e `is_active` com `disabled=True` em `get_form`; "Usuário atualizado."
@@ -187,7 +187,7 @@ Se houver dúvida entre "mais completo" e "mais simples", escolha o mais simples
 ### 4.1 Rotas e forms
 
 - [ ] `tickets/urls.py` (`app_name = "tickets"`): `chamados/`, `chamados/novo/`, `chamados/<int:pk>/`, `chamados/<int:pk>/editar/`
-- [ ] `config/urls.py`: `path("", RedirectView.as_view(pattern_name="tickets:list"))`; remover a rota temporária
+- [ ] `core/urls.py`: `path("", RedirectView.as_view(pattern_name="tickets:list"))`; remover a rota temporária
 - [ ] `TicketForm(ModelForm)`: `title`, `category`, `priority`, `description`
 
 ### 4.2 Views (CBVs com `LoginRequiredMixin`)

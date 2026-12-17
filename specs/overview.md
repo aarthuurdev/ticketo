@@ -14,7 +14,7 @@ Não há cadastro público: os atendentes cadastram os usuários e as categorias
 
 | Conceito                       | Onde aparece no Ticketo                                                     |
 | ------------------------------ | --------------------------------------------------------------------------- |
-| Projeto e apps                 | Projeto `config` com os apps `accounts` e `tickets`                         |
+| Projeto e apps                 | Projeto `core` com os apps `accounts` e `tickets`                           |
 | Models e migrations            | `Category`, `Ticket`, `Comment`                                             |
 | `TextChoices`                  | Status e prioridade do chamado                                              |
 | Relacionamentos (`ForeignKey`) | Chamado → categoria, solicitante, atendente; comentário → chamado           |
@@ -94,9 +94,9 @@ As regras detalhadas de cada transição estão em [contracts.md](contracts.md#3
 ticketo/
 ├── manage.py
 ├── requirements.txt
-├── docker-compose.yml      # PostgreSQL de desenvolvimento
+├── compose.yml             # PostgreSQL de desenvolvimento
 ├── .env.example            # variáveis de conexão com o banco
-├── config/                 # settings.py, urls.py, wsgi.py
+├── core/                   # settings.py, urls.py, wsgi.py
 ├── accounts/               # gestão de usuários (área do atendente)
 │   ├── forms.py
 │   ├── urls.py
