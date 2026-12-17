@@ -3,5 +3,20 @@
 {% block title %}{% if object %}Editar chamado #{{ object.pk }}{% else %}Novo chamado{% endif %}{% endblock %}
 
 {% block content %}
-  <h1>{% if object %}Editar chamado #{{ object.pk }}{% else %}Novo chamado{% endif %}</h1>
+  <header class="page-header">
+    <h1 class="page-title">{% if object %}Editar chamado #{{ object.pk }}{% else %}Novo chamado{% endif %}</h1>
+  </header>
+
+  <form class="form form--card" method="post">
+    {% csrf_token %}
+    {{ form }}
+    <div class="form-actions">
+      <button class="btn btn--primary" type="submit">Salvar</button>
+      {% if object %}
+        <a class="btn btn--quiet" href="{% url 'tickets:detail' object.pk %}">Cancelar</a>
+      {% else %}
+        <a class="btn btn--quiet" href="{% url 'tickets:list' %}">Cancelar</a>
+      {% endif %}
+    </div>
+  </form>
 {% endblock %}
