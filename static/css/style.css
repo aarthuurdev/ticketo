@@ -19,7 +19,7 @@
                      .badge--{low|medium|high} .badge--staff .tag
      Lista ......... .filters .table-wrap .table .table--compact .ticket-id
                      .cell-muted .cell-num .row-actions .pagination .empty-state
-     Formulário .... .form .field .form-actions (+ saída padrão do Django)
+     Formulário .... .form .form--card .field .form-actions (+ saída padrão do Django)
      Chamado ....... .ticket .ticket__head .ticket__number .ticket__title
                      .ticket__tags .ticket__meta .ticket__tear .ticket__body
                      .actions .notice
@@ -686,6 +686,20 @@ hr {
 .form {
   display: grid;
   gap: var(--space-5);
+}
+
+/* Form em cartão, com largura de leitura: categoria, usuário, senha, chamado */
+.form--card {
+  max-width: 560px;
+  padding: var(--space-5);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+@media (min-width: 640px) {
+  .form--card { padding: var(--space-6); }
 }
 
 :where(.form > div, .field) {
