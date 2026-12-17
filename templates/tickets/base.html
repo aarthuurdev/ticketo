@@ -1,7 +1,35 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block body %}
-  <main>
-    {% block content %}{% endblock %}
-  </main>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="{% url 'home' %}">
+        <img src="{% static 'assets/logo/ticketo-symbol-white.svg' %}" alt="" width="28" height="28">
+        Ticketo
+      </a>
+
+      <nav class="site-nav" aria-label="Menu principal">
+        <a class="nav-link" href="{% url 'tickets:list' %}">Chamados</a>
+        <a class="nav-link" href="{% url 'tickets:create' %}">Novo chamado</a>
+        <a class="nav-link" href="{% url 'accounts:user_list' %}">Usuários</a>
+        <a class="nav-link" href="{% url 'tickets:category_list' %}">Categorias</a>
+      </nav>
+
+      <div class="nav-user">
+        <span class="nav-user__name">{{ user.get_username }}</span>
+        <form method="post" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button class="nav-logout" type="submit">Sair</button>
+        </form>
+      </div>
+    </aside>
+
+    <main class="site-main">
+      <div class="container">
+        {% include "partials/_messages.html" %}
+        {% block content %}{% endblock %}
+      </div>
+    </main>
+  </div>
 {% endblock %}

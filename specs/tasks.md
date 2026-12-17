@@ -111,18 +111,18 @@ Se houver dúvida entre "mais completo" e "mais simples", escolha o mais simples
   - [x] Ícones e metadados de [interfaces.md §6](interfaces.md#6-marca-logo-ícones-e-metadados) colados no `<head>`
   - [x] `<link rel="stylesheet" href="{% static 'css/style.css' %}">`
   - [x] `<body>{% block body %}{% endblock %}</body>`
-- [ ] `templates/tickets/base.html` (área logada; [interfaces.md §3.2](interfaces.md#32-área-logada-ticketsbasehtml)): estende `base.html` e preenche `{% block body %}`
-  - [ ] `.app-shell` com `<aside class="sidebar">` e `<main class="site-main">`
-  - [ ] Na sidebar: `.brand` com `ticketo-symbol-white.svg` (28×28, `alt=""`) + "Ticketo", link para `home`
-  - [ ] Na sidebar: `<nav class="site-nav">` vazio por enquanto (os links entram nas Fases 3, 4 e 7, junto com as rotas)
-  - [ ] `<main class="site-main"><div class="container">` com `{% include "partials/_messages.html" %}` + `{% block content %}`
-- [ ] `partials/_messages.html`: `.messages` com `.message.message--{{ message.tags }}`
-- [ ] `static/css/style.css`, numa seção própria "Sidebar":
-  - [ ] Token Carbono claro (`#A898FF`) em `:root`
-  - [ ] `.app-shell` (sidebar à esquerda, conteúdo à direita) e `.sidebar` (fundo Tinta `#1F1B2D`, texto branco)
-  - [ ] Regras `.sidebar .brand`, `.sidebar .site-nav`, `.sidebar .nav-link` (ativo com Carbono claro), `.sidebar .nav-user` e `.sidebar .nav-logout`, com os links empilhados
-  - [ ] No celular (~375px), a sidebar vira uma barra no topo, só com CSS
-  - [ ] Listar `.app-shell` e `.sidebar` no vocabulário do cabeçalho do arquivo
+- [x] `templates/tickets/base.html` (área logada; [interfaces.md §3.2](interfaces.md#32-área-logada-ticketsbasehtml)): estende `base.html` e preenche `{% block body %}`
+  - [x] `.app-shell` com `<aside class="sidebar">` e `<main class="site-main">`
+  - [x] Na sidebar: `.brand` com `ticketo-symbol-white.svg` (28×28, `alt=""`) + "Ticketo", link para `home`
+  - [x] Na sidebar: `<nav class="site-nav">` vazio por enquanto (os links entram nas Fases 3, 4 e 7, junto com as rotas)
+  - [x] `<main class="site-main"><div class="container">` com `{% include "partials/_messages.html" %}` + `{% block content %}`
+- [x] `partials/_messages.html`: `.messages` com `.message.message--{{ message.tags }}`
+- [x] `static/css/style.css`, numa seção própria "Sidebar":
+  - [x] Token Carbono claro (`#A898FF`) em `:root`
+  - [x] `.app-shell` (sidebar à esquerda, conteúdo à direita) e `.sidebar` (fundo Tinta `#1F1B2D`, texto branco)
+  - [x] Regras `.sidebar .brand`, `.sidebar .site-nav`, `.sidebar .nav-link` (ativo com Carbono claro), `.sidebar .nav-user` e `.sidebar .nav-logout`, com os links empilhados
+  - [x] No celular (~375px), a sidebar vira uma barra no topo, só com CSS
+  - [x] Listar `.app-shell` e `.sidebar` no vocabulário do cabeçalho do arquivo
 - [x] Rota temporária na raiz (`TemplateView`) para conferir o layout
 - [ ] Rota temporária: `path("", TemplateView.as_view(template_name="tickets/base.html"), name="home")`. O nome `home` já existe para o logo funcionar; na Fase 8.1 o template vira `home.html`
 

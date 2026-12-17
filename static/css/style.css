@@ -10,6 +10,8 @@
 
    Vocabulário de classes (para os templates):
      Layout ........ .site-header .site-nav .site-main .container
+     Área logada ... .app-shell .sidebar (reaproveita .brand .site-nav .nav-link
+                     .nav-user .nav-user__name .nav-logout)
      Página ........ .page-header .page-title .back-link .eyebrow
      Avisos ........ .messages .message .message--success .message--error
      Botões ........ .btn .btn--primary .btn--secondary .btn--quiet .btn--sm
@@ -51,6 +53,15 @@
   --color-carbon-hover: #3b2499;
   --color-carbon-soft: #ece8fb;
   --color-on-carbon: #ffffff;
+  --color-carbon-light: #a898ff;   /* só sobre fundo escuro: link ativo da sidebar */
+
+  /* Sidebar da área logada: fundo Tinta, texto branco */
+  --color-sidebar: #1f1b2d;
+  --color-on-sidebar: #ffffff;
+  --color-on-sidebar-muted: rgb(255 255 255 / 0.72);
+  --color-sidebar-line: rgb(255 255 255 / 0.12);
+  --color-sidebar-hover: rgb(255 255 255 / 0.08);
+  --color-sidebar-active: rgb(168 152 255 / 0.14);
 
   /* Avisos */
   --color-success-fg: #1c6b3a;
@@ -314,6 +325,120 @@ hr {
   color: var(--color-error-fg);
   text-decoration: underline;
   text-underline-offset: 0.2em;
+}
+
+/* -----------------------------------------------------------------------------
+   4.1 Sidebar — área logada (tickets/base.html)
+   No celular é uma barra no topo: logo e usuário na 1ª linha, links na 2ª
+   (quebram linha se não couberem). A partir de 640px vira a coluna fixa à esquerda.
+   Fundo Tinta: logo branco e link ativo em Carbono claro, nunca Carbono.
+   -------------------------------------------------------------------------- */
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.app-shell > .site-main { min-width: 0; }
+
+.sidebar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-3) var(--gutter);
+  background: var(--color-sidebar);
+  color: var(--color-on-sidebar);
+}
+
+.sidebar :focus-visible { outline-color: var(--color-carbon-light); }
+
+.sidebar .brand,
+.sidebar .brand:hover { color: var(--color-on-sidebar); }
+
+.sidebar .site-nav {
+  order: 3;
+  flex: none;
+  width: 100%;
+  gap: var(--space-1);
+}
+
+.sidebar .nav-link {
+  flex: none;
+  padding: var(--space-2);
+  border-bottom: 0;
+  border-radius: var(--radius-sm);
+  color: var(--color-on-sidebar-muted);
+  transition: color var(--transition), background-color var(--transition);
+}
+
+.sidebar .nav-link:hover {
+  color: var(--color-on-sidebar);
+  background: var(--color-sidebar-hover);
+}
+
+.sidebar .nav-link[aria-current="page"] {
+  color: var(--color-carbon-light);
+  background: var(--color-sidebar-active);
+  font-weight: 600;
+}
+
+.sidebar .nav-user {
+  width: auto;
+  min-width: 0;
+  margin-left: auto;
+}
+
+.sidebar .nav-user__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar .nav-logout { color: var(--color-on-sidebar-muted); }
+
+.sidebar .nav-logout:hover { color: var(--color-on-sidebar); }
+
+@media (min-width: 640px) {
+  .app-shell { flex-direction: row; }
+
+  .app-shell > .site-main { flex: 1; }
+
+  .sidebar {
+    position: sticky;
+    top: 0;
+    flex: none;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: var(--space-5);
+    width: 240px;
+    height: 100vh;
+    padding: var(--space-5) var(--space-4);
+    overflow-y: auto;
+  }
+
+  .sidebar .brand { padding-inline: var(--space-3); }
+
+  .sidebar .site-nav {
+    order: 0;
+    flex: 1;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sidebar .nav-link { padding-inline: var(--space-3); }
+
+  .sidebar .nav-user {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-1);
+    margin-left: 0;
+    padding: var(--space-4) var(--space-3) 0;
+    border-top: 1px solid var(--color-sidebar-line);
+  }
+
+  .sidebar .nav-user__name { max-width: 100%; }
 }
 
 /* -----------------------------------------------------------------------------
