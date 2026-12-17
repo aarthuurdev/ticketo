@@ -10,7 +10,6 @@ from django.urls import include, path
 from django.views.generic import TemplateView
 
 urlpatterns = [
-    # Temporária (Fase 1.3): na Fase 8.1 o template passa a ser home.html
     path("", TemplateView.as_view(template_name="home.html"), name="home"),
     path(
         "contas/login/",

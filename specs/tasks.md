@@ -270,14 +270,14 @@ Os templates de `tickets/` estendem `tickets/base.html` e preenchem `{% block ti
 
 ### 8.1 Landing page ([interfaces.md §4.0](interfaces.md#40-landing-page))
 
-- [ ] `core/urls.py`: trocar o template da rota `home` (temporária desde a Fase 1.3) para `home.html`: `path("", TemplateView.as_view(template_name="home.html"), name="home")` (pública, sem redirect)
-- [ ] `templates/home.html` estendendo `base.html` direto: `{% block title %}` "Chamados de suporte" e o layout próprio em `{% block body %}` (sem a sidebar)
-  - [ ] Header próprio `.site-header > .container`: `.brand` (link para `home`) e, para anônimo, link "Entrar" (`{% url 'login' %}`); logado vê só o logo
-  - [ ] Conteúdo em `<main class="site-main"><div class="container">`
-  - [ ] `.hero` com `.eyebrow`, `h1`, texto de apoio e botão `.btn--primary`: anônimo → "Entrar" (`{% url 'login' %}`); logado → "Ir para meus chamados" (`{% url 'tickets:list' %}`)
-  - [ ] "Como funciona": `.steps` com três `.step` ("Abra", "Acompanhe", "Resolva")
-  - [ ] Para anônimo, texto `.muted` "Não tem conta? Peça a um atendente."
-- [ ] `static/css/style.css`: adicionar `.hero`, `.steps` e `.step` (e o que mais precisar) numa seção própria, e listar as classes novas no vocabulário do cabeçalho
+- [x] `core/urls.py`: trocar o template da rota `home` (temporária desde a Fase 1.3) para `home.html`: `path("", TemplateView.as_view(template_name="home.html"), name="home")` (pública, sem redirect)
+- [x] `templates/home.html` estendendo `base.html` direto: `{% block title %}` "Chamados de suporte" e o layout próprio em `{% block body %}` (sem a sidebar)
+  - [x] Header próprio `.site-header > .container`: `.brand` (link para `home`) e, para anônimo, link "Entrar" (`{% url 'login' %}`); logado vê só o logo
+  - [x] Conteúdo em `<main class="site-main"><div class="container">`
+  - [x] `.hero` com `.eyebrow`, `h1`, texto de apoio e botão `.btn--primary`: anônimo → "Entrar" (`{% url 'login' %}`); logado → "Ir para meus chamados" (`{% url 'tickets:list' %}`)
+  - [x] "Como funciona": `.steps` com três `.step` ("Abra", "Acompanhe", "Resolva")
+  - [x] Para anônimo, texto `.muted` "Não tem conta? Peça a um atendente."
+- [x] `static/css/style.css`: adicionar `.hero`, `.steps` e `.step` (e o que mais precisar) numa seção própria, e listar as classes novas no vocabulário do cabeçalho
 - [ ] Conferir que o logo leva a `home` em todos os layouts (landing, login, sidebar e páginas de erro)
 - [ ] Conferir no navegador, anônimo e logado, e no celular (~375px)
 

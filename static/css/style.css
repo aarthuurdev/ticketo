@@ -25,6 +25,9 @@
      Comentários ... .comments .comment .comment--staff .comment__meta .comment__body
      Auth / erro ... .auth .auth-panel .auth-card .auth-aside
                      .error-page .error-page__code
+     Landing ....... .hero .hero__copy .hero__lead .hero__demo .hero__stack
+                     .hero__sheet .hero__sheet--back
+                     .steps .step (cada .step também é um .ticket)
      Utilitários ... .visually-hidden .muted .stack
    ========================================================================== */
 
@@ -252,6 +255,7 @@ hr {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between; /* logo à esquerda, "Entrar" da landing à direita */
   gap: var(--space-2) var(--space-5);
   min-height: 60px;
   padding-block: var(--space-2);
@@ -1165,7 +1169,245 @@ select {
 .error-page p { color: var(--color-ink-muted); }
 
 /* -----------------------------------------------------------------------------
-   16. Utilitários e acessibilidade
+   16. Landing page (home.html)
+       <section class="hero">
+         <div class="hero__copy">.eyebrow, h1, .hero__lead, .btn--primary</div>
+         <div class="hero__demo" aria-hidden="true">       bandeja de esmalte
+           <div class="hero__stack">
+             .hero__sheet--back, .hero__sheet              cópias carbono
+             <div class="ticket">…</div>                   o canhoto em papel
+           </div>
+         </div>
+       </section>
+       <ol class="steps">
+         <li class="ticket step">.ticket__number, h3, .ticket__tear, p</li>
+       </ol>
+       Skeuomorfismo só no hero: luz de cima, sombras tingidas de Carbono,
+       borda de 1px em gradiente. Um material por peça: esmalte (botão e
+       bandeja) e papel (canhoto e cópias).
+   -------------------------------------------------------------------------- */
+.hero {
+  display: grid;
+  align-items: center;
+  gap: var(--space-7);
+  padding-block: var(--space-5) var(--space-8);
+}
+
+@media (min-width: 960px) {
+  .hero {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    padding-block-start: var(--space-7);
+  }
+}
+
+.hero__copy { max-width: 34rem; }
+
+/* Selo acima do título: uma pastilha de esmalte claro */
+.hero .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+  padding: 0.5em 0.95em 0.5em 0.8em;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background:
+    linear-gradient(180deg, var(--color-surface), var(--color-carbon-soft)) padding-box,
+    linear-gradient(180deg, var(--color-surface), rgb(74 47 191 / 0.28)) border-box;
+  box-shadow:
+    0 1px 2px rgb(31 27 45 / 0.06),
+    0 6px 14px -6px rgb(74 47 191 / 0.35),
+    inset 0 1px 0 var(--color-surface);
+  color: var(--color-carbon);
+}
+
+.hero .eyebrow::before {
+  content: "";
+  width: 0.6em;
+  height: 0.6em;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--color-carbon-light), var(--color-carbon) 70%);
+  box-shadow: 0 0 0 3px rgb(74 47 191 / 0.14);
+}
+
+.hero h1 {
+  font-size: clamp(2.25rem, 1.2rem + 3vw, 3.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+}
+
+.hero__lead {
+  max-width: 30rem;
+  margin-top: var(--space-5);
+  color: var(--color-ink-muted);
+  font-size: var(--text-lg);
+}
+
+/* Botão principal em esmalte Carbono: sobe no hover, afunda no clique */
+.hero .btn--primary {
+  margin-top: var(--space-6);
+  min-height: 48px;
+  padding-inline: var(--space-5);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background:
+    linear-gradient(180deg, #6a4fe0, var(--color-carbon) 55%, #3e27a6) padding-box,
+    linear-gradient(180deg, rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.06) 50%, rgb(23 12 74 / 0.7)) border-box;
+  box-shadow:
+    0 12px 24px -10px rgb(74 47 191 / 0.7),
+    0 2px 4px rgb(31 27 45 / 0.18),
+    inset 0 1px 0 rgb(255 255 255 / 0.3),
+    inset 0 -2px 0 rgb(23 12 74 / 0.25);
+  font-size: var(--text-base);
+  text-shadow: 0 -1px 0 rgb(23 12 74 / 0.45);
+  transition: box-shadow 200ms ease, transform 200ms ease, filter 200ms ease;
+}
+
+.hero .btn--primary:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow:
+    0 16px 28px -10px rgb(74 47 191 / 0.8),
+    0 3px 6px rgb(31 27 45 / 0.2),
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    inset 0 -2px 0 rgb(23 12 74 / 0.25);
+}
+
+.hero .btn--primary:active {
+  transform: translateY(1px);
+  filter: none;
+  box-shadow:
+    inset 0 3px 8px rgb(23 12 74 / 0.45),
+    inset 0 -1px 0 rgb(255 255 255 / 0.12),
+    0 2px 4px rgb(74 47 191 / 0.25);
+}
+
+.hero .btn--primary span { transition: transform 200ms ease; }
+.hero .btn--primary:hover span { transform: translateX(3px); }
+
+/* Bandeja de esmalte Carbono com os pontinhos de mimeógrafo do login */
+.hero__demo {
+  padding: var(--space-8) var(--space-4) var(--space-6);
+  border: 1px solid transparent;
+  border-radius: 24px;
+  background:
+    radial-gradient(rgb(255 255 255 / 0.1) 1px, transparent 1.5px) 0 0 / 18px 18px padding-box,
+    linear-gradient(180deg, #5638d4, var(--color-carbon) 45%, #3f28a8) padding-box,
+    linear-gradient(180deg, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.08) 40%, rgb(23 12 74 / 0.6)) border-box;
+  box-shadow:
+    0 30px 60px -24px rgb(74 47 191 / 0.6),
+    0 8px 18px -8px rgb(31 27 45 / 0.3),
+    inset 0 1px 0 rgb(255 255 255 / 0.25),
+    inset 0 -1px 0 rgb(23 12 74 / 0.4);
+  font-size: var(--text-sm);
+}
+
+@media (min-width: 640px) {
+  .hero__demo { padding-inline: var(--space-6); }
+}
+
+.hero__stack {
+  position: relative;
+  max-width: 420px;
+  margin-inline: auto;
+}
+
+/* Cópias carbono atrás do canhoto: menores e mais altas, como uma pilha */
+.hero__sheet {
+  position: absolute;
+  inset: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background:
+    linear-gradient(180deg, #f6f4fe, #ddd6fa) padding-box,
+    linear-gradient(180deg, rgb(255 255 255 / 0.9), rgb(23 12 74 / 0.2)) border-box;
+  box-shadow: 0 10px 24px -8px rgb(23 12 74 / 0.5);
+  transform-origin: top center;
+  transform: translateY(-18px) scale(0.94);
+}
+
+.hero__sheet--back {
+  background:
+    linear-gradient(180deg, #d4cbfb, #b3a5f4) padding-box,
+    linear-gradient(180deg, rgb(255 255 255 / 0.7), rgb(23 12 74 / 0.25)) border-box;
+  transform: translateY(-36px) scale(0.88);
+}
+
+/* O canhoto em papel: o mesmo .ticket do detalhe, com relevo */
+.hero__demo .ticket {
+  --ticket-pad: var(--space-5);
+
+  border: 1px solid transparent;
+  background:
+    linear-gradient(180deg, var(--color-surface), #fbfaff 60%, #f3f1fa) padding-box,
+    linear-gradient(180deg, var(--color-surface), rgb(255 255 255 / 0.4) 45%, rgb(31 27 45 / 0.22)) border-box;
+  box-shadow:
+    0 26px 40px -16px rgb(23 12 74 / 0.65),
+    0 6px 14px rgb(23 12 74 / 0.25),
+    inset 0 1px 0 var(--color-surface),
+    inset 0 -1px 0 rgb(74 47 191 / 0.1);
+}
+
+.hero__demo .ticket__title {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.hero__demo .ticket__meta { font-size: var(--text-xs); }
+
+/* Os recortes do picote mostram a bandeja, não o papel da página */
+.hero__demo .ticket__tear::before,
+.hero__demo .ticket__tear::after {
+  border-color: rgb(23 12 74 / 0.25);
+  background: var(--color-carbon);
+}
+
+.hero__demo .ticket__tear { margin-block: var(--space-4); }
+
+.hero__demo .comments__list { margin: 0; gap: var(--space-2); }
+
+.hero__demo .comment__body { font-size: var(--text-sm); }
+
+/* Ao carregar: o canhoto sobe e as cópias se abrem atrás dele */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__demo .ticket { animation: hero-rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) 100ms both; }
+  .hero__sheet { animation: hero-fan 800ms cubic-bezier(0.2, 0.7, 0.2, 1) 350ms both; }
+}
+
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(24px); }
+}
+
+@keyframes hero-fan {
+  from { transform: translateY(0) scale(1); }
+}
+
+.steps {
+  list-style: none;
+  padding: 0;
+  margin-block: var(--space-5);
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 720px) {
+  .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.step h3 {
+  margin-top: var(--space-2);
+  font-size: var(--text-lg);
+}
+
+.step .ticket__tear { margin-block: var(--space-4); }
+
+@media (max-width: 639px) {
+  .hero .btn { width: 100%; }
+}
+
+/* -----------------------------------------------------------------------------
+   17. Utilitários e acessibilidade
    -------------------------------------------------------------------------- */
 .visually-hidden {
   position: absolute !important;

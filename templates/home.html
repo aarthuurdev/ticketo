@@ -1,9 +1,111 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Chamados de suporte{% endblock %}
 
 {% block body %}
-  <main>
-    <h1>Chamados de suporte</h1>
-  </main>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="{% url 'home' %}">
+      <img src="{% static 'assets/logo/ticketo-symbol.svg' %}" alt="" width="28" height="28" />
+      Ticketo
+    </a>
+    {% if not user.is_authenticated %}
+    <a class="nav-link" href="{% url 'login' %}">Entrar</a>
+    {% endif %}
+  </div>
+</header>
+
+<main class="site-main">
+  <div class="container">
+    <section class="hero">
+      <div class="hero__copy">
+        <span class="eyebrow">Chamados de suporte</span>
+        <h1>Abra, acompanhe e resolva chamados em um só lugar.</h1>
+        <p class="hero__lead">
+          Descreva o problema, converse com o atendente e confirme quando estiver tudo certo.
+        </p>
+        {% if user.is_authenticated %}
+        <a class="btn btn--primary" href="{% url 'tickets:list' %}"
+          >Ir para meus chamados <span aria-hidden="true">→</span></a
+        >
+        {% else %}
+        <a class="btn btn--primary" href="{% url 'login' %}"
+          >Entrar <span aria-hidden="true">→</span></a
+        >
+        {% endif %}
+      </div>
+
+      {# Prévia decorativa de um chamado: só ilustra, por isso aria-hidden. #}
+      <div class="hero__demo" aria-hidden="true">
+        <div class="hero__stack">
+          <div class="hero__sheet hero__sheet--back"></div>
+          <div class="hero__sheet"></div>
+          <div class="ticket">
+            <div class="ticket__head">
+              <div class="ticket__head-row">
+                <span class="ticket__number">#12</span>
+                <span class="badge badge--in_progress">Em andamento</span>
+              </div>
+              <p class="ticket__title">Impressora não liga</p>
+              <div class="ticket__tags">
+                <span class="badge badge--high">Alta</span>
+                <span class="tag">Hardware</span>
+              </div>
+              <p class="ticket__meta">Aberto por joao · Responsável: ana</p>
+            </div>
+            <div class="ticket__tear"></div>
+            <ul class="comments__list">
+              <li class="comment comment--staff">
+                <div class="comment__meta">
+                  <span class="comment__author">ana</span>
+                  <span class="badge badge--staff">Atendente</span>
+                  <span class="comment__time">há 1 h</span>
+                </div>
+                <p class="comment__body">Já verificou se está na tomada?</p>
+              </li>
+              <li class="comment">
+                <div class="comment__meta">
+                  <span class="comment__author">joao</span>
+                  <span class="comment__time">há 30 min</span>
+                </div>
+                <p class="comment__body">Sim, está.</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="how-it-works">
+      <h2 id="how-it-works">Como funciona</h2>
+      <ol class="steps">
+        <li class="ticket step">
+          <span class="ticket__number" aria-hidden="true">01</span>
+          <h3>Abra</h3>
+          <div class="ticket__tear" aria-hidden="true"></div>
+          <p class="muted">Você descreve o problema em um chamado novo.</p>
+        </li>
+        <li class="ticket step">
+          <span class="ticket__number" aria-hidden="true">02</span>
+          <h3>Acompanhe</h3>
+          <div class="ticket__tear" aria-hidden="true"></div>
+          <p class="muted">Um atendente assume o chamado e conversa com você pelos comentários.</p>
+        </li>
+        <li class="ticket step">
+          <span class="ticket__number" aria-hidden="true">03</span>
+          <h3>Resolva</h3>
+          <div class="ticket__tear" aria-hidden="true"></div>
+          <p class="muted">
+            Você confirma a solução e fecha o chamado, ou reabre se o problema voltar.
+          </p>
+        </li>
+      </ol>
+
+      {% if not user.is_authenticated %}
+      <p class="muted">Não tem conta? Peça a um atendente.</p>
+      {% endif %}
+    </section>
+  </div>
+</main>
 {% endblock %}
