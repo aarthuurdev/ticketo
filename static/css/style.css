@@ -17,7 +17,8 @@
      Botões ........ .btn .btn--primary .btn--secondary .btn--quiet .btn--sm
      Etiquetas ..... .badge .badge--{open|in_progress|resolved|closed}
                      .badge--{low|medium|high} .badge--staff .tag
-     Lista ......... .filters .table-wrap .table .ticket-id .pagination .empty-state
+     Lista ......... .filters .table-wrap .table .table--compact .ticket-id
+                     .cell-muted .cell-num .row-actions .pagination .empty-state
      Formulário .... .form .field .form-actions (+ saída padrão do Django)
      Chamado ....... .ticket .ticket__head .ticket__number .ticket__title
                      .ticket__tags .ticket__meta .ticket__tear .ticket__body
@@ -31,9 +32,9 @@
      Utilitários ... .visually-hidden .muted .stack
    ========================================================================== */
 
-/* Fontes: Schibsted Grotesk (texto e títulos) + Martian Mono (números e rótulos).
+/* Fontes: Geist (texto e títulos) + Geist Mono (números e rótulos).
    Sem internet, caem para as fontes do sistema definidas nos tokens. */
-@import url("https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;600&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap");
 
 /* -----------------------------------------------------------------------------
    1. Tokens
@@ -100,8 +101,8 @@
   --priority-high-dot: #e03131;
 
   /* Tipografia */
-  --font-sans: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "Martian Mono", ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+  --font-sans: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
 
   --text-2xs: 0.6875rem;  /* 11px — rótulos mono */
   --text-xs: 0.75rem;     /* 12px */
@@ -500,6 +501,8 @@ hr {
   gap: var(--space-3) var(--space-4);
   margin-bottom: var(--space-5);
 }
+
+.page-title { min-width: 0; }
 
 .back-link {
   display: inline-flex;
@@ -997,6 +1000,29 @@ select:where([multiple], [size]:not([size="1"])) {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+
+/* Tabelas com poucas colunas (categorias): sem largura mínima, não rolam à toa */
+.table--compact { min-width: 0; }
+
+/* Contagens ("Chamados"): números alinhados, fonte de impressora */
+.table .cell-num {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Última coluna: ações da linha ("Editar", form "Excluir", "em uso").
+   Uso: <td><div class="row-actions">…</div></td> */
+.row-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-4);
+  white-space: nowrap;
+}
+
+.row-actions form { margin: 0; }
 
 /* Coluna "Atualizado" e afins */
 .table .cell-muted {

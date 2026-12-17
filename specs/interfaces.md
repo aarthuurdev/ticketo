@@ -463,6 +463,7 @@ Os dois estendem `base.html` direto e preenchem `{% block body %}` com um layout
 ## 5. Visual
 
 - CSS puro em `static/css/style.css`, carregado no `base.html` com `{% load static %}`.
+- Tipografia: Geist (texto e títulos) e Geist Mono (números e rótulos), carregadas do Google Fonts no `style.css`, com fontes do sistema como fallback (tokens `--font-sans` e `--font-mono`).
 - Layout de coluna única, largura máxima de ~960px, centralizado.
 - Tabela e formulários legíveis no celular (a tabela rola na horizontal em telas pequenas).
 - Cores das etiquetas (uma classe CSS por valor, ex.: `badge--open`, `badge--high`):

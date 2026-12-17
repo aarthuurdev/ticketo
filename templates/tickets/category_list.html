@@ -3,5 +3,49 @@
 {% block title %}Categorias{% endblock %}
 
 {% block content %}
-  <h1>Categorias</h1>
+  <header class="page-header">
+    <h1 class="page-title">Categorias</h1>
+    <a class="btn btn--primary" href="{% url 'tickets:category_create' %}">
+      <span aria-hidden="true">+</span> Nova categoria
+    </a>
+  </header>
+
+  {% if categories %}
+    <div class="table-wrap">
+      <table class="table table--compact">
+        <thead>
+          <tr>
+            <th scope="col">Nome</th>
+            <th scope="col">Chamados</th>
+            <th scope="col"><span class="visually-hidden">Ações</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for category in categories %}
+            <tr>
+              <td>{{ category.name }}</td>
+              <td class="cell-num">{{ category.ticket_count }}</td>
+              <td>
+                <div class="row-actions">
+                  <a href="{% url 'tickets:category_update' category.pk %}">Editar</a>
+                  {% if category.ticket_count == 0 %}
+                    <form method="post" action="{% url 'tickets:category_delete' category.pk %}">
+                      {% csrf_token %}
+                      <button class="btn btn--sm" type="submit">Excluir</button>
+                    </form>
+                  {% else %}
+                    <span class="muted">em uso</span>
+                  {% endif %}
+                </div>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <p>Nenhuma categoria cadastrada.</p>
+    </div>
+  {% endif %}
 {% endblock %}

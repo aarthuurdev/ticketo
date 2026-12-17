@@ -103,7 +103,7 @@ Não há cadastro público nem Django Admin: tudo acontece dentro da área logad
 ![Carbono suave](https://img.shields.io/badge/Carbono%20suave-%23ECE8FB-ECE8FB?style=for-the-badge&labelColor=D9D2F7)
 ![Carbono claro](https://img.shields.io/badge/Carbono%20claro-%23A898FF-A898FF?style=for-the-badge)
 
-**Tipografia:** Schibsted Grotesk (texto e títulos) e Martian Mono (números e rótulos).
+**Tipografia:** Geist (texto e títulos) e Geist Mono (números e rótulos).
 
 **Assets incluídos** em [`static/assets/`](static/assets/):
 
