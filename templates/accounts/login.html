@@ -1,7 +1,47 @@
-{% extends "accounts/base.html" %}
+{% extends "accounts/base.html" %} {% block title %}Entrar{% endblock %} {% block content %}
+<h1>Entrar</h1>
 
-{% block title %}Entrar{% endblock %}
+<form class="form" method="post" action="{% url 'login' %}">
+  {% csrf_token %} {% if form.non_field_errors %}
+  <ul class="errorlist nonfield">
+    {% for error in form.non_field_errors %}
+    <li>{{ error }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
 
-{% block content %}
-  <h1>Entrar</h1>
+  <div class="field">
+    <label for="id_username">Usuário</label>
+    <input
+      type="text"
+      name="username"
+      id="id_username"
+      placeholder="Seu nome de usuário"
+      autocomplete="username"
+      autocapitalize="none"
+      autofocus
+      required
+    />
+  </div>
+
+  <div class="field">
+    <label for="id_password">Senha</label>
+    <input
+      type="password"
+      name="password"
+      id="id_password"
+      placeholder="Sua senha"
+      autocomplete="current-password"
+      required
+    />
+  </div>
+
+  <input type="hidden" name="next" value="{{ next }}" />
+
+  <div class="form-actions">
+    <button class="btn btn--primary" type="submit">Entrar</button>
+  </div>
+</form>
+
+<p class="auth-card__footer">Não tem conta? Peça a um atendente.</p>
 {% endblock %}
