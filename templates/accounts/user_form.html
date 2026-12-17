@@ -3,5 +3,19 @@
 {% block title %}{% if object %}Editar usuário {{ object.username }}{% else %}Novo usuário{% endif %}{% endblock %}
 
 {% block content %}
-  <h1>{% if object %}Editar usuário {{ object.username }}{% else %}Novo usuário{% endif %}</h1>
+  <header class="page-header">
+    <h1 class="page-title">{% if object %}Editar usuário {{ object.username }}{% else %}Novo usuário{% endif %}</h1>
+  </header>
+
+  <form class="form form--card" method="post">
+    {% csrf_token %}
+    {{ form }}
+    {% if form.is_staff.field.disabled %}
+      <p class="helptext">Você não pode alterar o próprio perfil nem desativar a própria conta.</p>
+    {% endif %}
+    <div class="form-actions">
+      <button class="btn btn--primary" type="submit">Salvar</button>
+      <a class="btn btn--quiet" href="{% url 'accounts:user_list' %}">Cancelar</a>
+    </div>
+  </form>
 {% endblock %}
