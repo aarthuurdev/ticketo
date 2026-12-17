@@ -88,16 +88,16 @@ Se houver dúvida entre "mais completo" e "mais simples", escolha o mais simples
 
 ### 1.2 `config/settings.py` ([contracts.md §1](contracts.md#1-configuração-configsettingspy))
 
-- [ ] Remover `django.contrib.admin` de `INSTALLED_APPS`; adicionar `accounts` e `tickets`
-- [ ] `DATABASES` com PostgreSQL lendo `POSTGRES_*` de `os.environ` (padrões iguais ao `.env.example`)
-- [ ] `SECRET_KEY` e `DEBUG` lidos de `DJANGO_SECRET_KEY` e `DJANGO_DEBUG`, com padrões de desenvolvimento
-- [ ] `LANGUAGE_CODE = "pt-br"` e `TIME_ZONE = "America/Sao_Paulo"` (manter `USE_TZ = True`)
-- [ ] `TEMPLATES["DIRS"] = [BASE_DIR / "templates"]`
-- [ ] `STATICFILES_DIRS = [BASE_DIR / "static"]`
-- [ ] `LOGIN_URL = "login"`, `LOGIN_REDIRECT_URL = "tickets:list"`, `LOGOUT_REDIRECT_URL = "login"`
-- [ ] Confirmar os context processors `request` e `messages` (padrão)
-- [ ] `config/urls.py`: remover a rota `admin/` e o import do admin
-- [ ] `python manage.py migrate` (cria as tabelas do `auth` e `sessions` no Postgres)
+- [x] Remover `django.contrib.admin` de `INSTALLED_APPS`; adicionar `accounts` e `tickets`
+- [x] `DATABASES` com PostgreSQL lendo `POSTGRES_*` de `os.environ` (padrões iguais ao `.env.example`)
+- [x] `SECRET_KEY` e `DEBUG` lidos de `DJANGO_SECRET_KEY` e `DJANGO_DEBUG`, com padrões de desenvolvimento
+- [x] `LANGUAGE_CODE = "pt-br"` e `TIME_ZONE = "America/Sao_Paulo"` (manter `USE_TZ = True`)
+- [x] `TEMPLATES["DIRS"] = [BASE_DIR / "templates"]`
+- [x] `STATICFILES_DIRS = [BASE_DIR / "static"]`
+- [x] `LOGIN_URL = "login"`, `LOGIN_REDIRECT_URL = "tickets:list"`, `LOGOUT_REDIRECT_URL = "login"`
+- [x] Confirmar os context processors `request` e `messages` (padrão)
+- [x] `config/urls.py`: remover a rota `admin/` e o import do admin
+- [x] `python manage.py migrate` (cria as tabelas do `auth` e `sessions` no Postgres)
 
 ### 1.3 Layout base ([interfaces.md §3](interfaces.md#3-layout-base-basehtml))
 
