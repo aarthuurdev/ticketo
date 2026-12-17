@@ -21,7 +21,8 @@
                      .ticket__tags .ticket__meta .ticket__tear .ticket__body
                      .actions .notice
      Comentários ... .comments .comment .comment--staff .comment__meta .comment__body
-     Auth / erro ... .auth .auth-card .error-page .error-page__code
+     Auth / erro ... .auth .auth-panel .auth-card .auth-aside
+                     .error-page .error-page__code
      Utilitários ... .visually-hidden .muted .stack
    ========================================================================== */
 
@@ -962,12 +963,46 @@ select {
 
 /* -----------------------------------------------------------------------------
    14. Login e cadastro — o cartão também é um canhoto
-       <div class="auth"><div class="ticket auth-card">…</div></div>
+       <main class="auth">
+         <div class="auth-panel"><div class="ticket auth-card">…</div></div>
+         <div class="auth-aside"><img …></div>
+       </main>
+       Dois lados a partir de 960px: cartão à esquerda e, à direita, o painel
+       Carbono com a ilustração. Abaixo disso, só o cartão (sem o painel).
    -------------------------------------------------------------------------- */
 .auth {
+  flex: 1;
+  display: grid;
+}
+
+.auth-panel {
   display: grid;
   place-items: start center;
-  padding-top: var(--space-6);
+  padding: var(--space-6) var(--gutter);
+}
+
+.auth-aside { display: none; }
+
+@media (min-width: 960px) {
+  .auth { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+
+  .auth-panel { place-items: center; }
+
+  .auth-aside {
+    display: grid;
+    place-items: center;
+    padding: var(--space-7);
+    background-color: var(--color-carbon);
+    /* pontinhos de mimeógrafo */
+    background-image: radial-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1.5px);
+    background-size: 18px 18px;
+  }
+
+  .auth-aside img {
+    width: 100%;
+    max-width: 520px;
+    height: auto;
+  }
 }
 
 .auth-card {

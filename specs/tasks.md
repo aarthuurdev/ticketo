@@ -39,7 +39,7 @@ Se houver dúvida entre "mais completo" e "mais simples", escolha o mais simples
 10. **Estado vazio da lista.** Para mostrar "Abrir meu primeiro chamado" só a quem nunca abriu chamado, a view passa `has_any_tickets` no contexto.
 11. **Versão do Python.** A máquina tem Python 3.15; o Django 5.x pode não suportá-lo. Crie o venv com Python 3.12 ou 3.13.
 12. **Convenção de nomes:** código em inglês; textos para o usuário e caminhos de URL em português.
-13. **Um `<head>`, um layout por área.** `base.html` tem só o `<head>` (SEO, ícones, CSS) e `{% block body %}`. Não há pasta de layouts: cada app tem seu `base.html`. `tickets/base.html` é a área logada (sidebar em cor de contraste) e vale também para as telas de usuários; `accounts/base.html` é o login (cartão centralizado). `home.html`, `403.html` e `404.html` estendem `base.html` direto. Ver [interfaces.md §3](interfaces.md#3-layouts).
+13. **Um `<head>`, um layout por área.** `base.html` tem só o `<head>` (SEO, ícones, CSS) e `{% block body %}`. Não há pasta de layouts: cada app tem seu `base.html`. `tickets/base.html` é a área logada (sidebar em cor de contraste) e vale também para as telas de usuários; `accounts/base.html` é o login (cartão à esquerda, ilustração à direita). `home.html`, `403.html` e `404.html` estendem `base.html` direto. Ver [interfaces.md §3](interfaces.md#3-layouts).
 14. **Links da sidebar entram junto com as rotas.** Cada link da sidebar é adicionado na fase em que a rota dele passa a existir; senão o `{% url %}` quebra com `NoReverseMatch`.
 
 ---
@@ -170,7 +170,7 @@ Se houver dúvida entre "mais completo" e "mais simples", escolha o mais simples
 ### 3.1 Login e logout
 
 - [ ] `core/urls.py`: `contas/login/` (`LoginView.as_view(template_name="accounts/login.html")`, name `login`) e `contas/logout/` (`LogoutView`, name `logout`), sem incluir `django.contrib.auth.urls`
-- [ ] `accounts/base.html` ([interfaces.md §3.3](interfaces.md#33-login-accountsbasehtml)): estende `base.html` e preenche `{% block body %}` com `<main class="auth">` > `.ticket.auth-card`, o `.brand` no topo (link para `home`) e `{% block content %}`; sem sidebar, header nem avisos
+- [x] `accounts/base.html` ([interfaces.md §3.3](interfaces.md#33-login-accountsbasehtml)): estende `base.html` e preenche `{% block body %}` com `<main class="auth">` > `.auth-panel` > `.ticket.auth-card` (o `.brand` no topo, link para `home`, e `{% block content %}`) e `.auth-aside` com `assets/illustrations/login-aside.svg`; sem sidebar, header nem avisos
 - [ ] `accounts/login.html` ([interfaces.md §4.1](interfaces.md#41-login)): estende `accounts/base.html`; erro geral (`.errorlist.nonfield`), `<input type="hidden" name="next">`, rodapé `.auth-card__footer` "Não tem conta? Peça a um atendente."
 - [ ] `tickets/base.html`: pé da sidebar com `.nav-user`: nome (`.nav-user__name`), `.badge--staff` "Atendente" se `is_staff` e "Sair" (`<form method="post" action="{% url 'logout' %}">` + `{% csrf_token %}` + `<button class="nav-logout">`)
 

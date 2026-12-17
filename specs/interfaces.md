@@ -50,7 +50,7 @@ templates/
 │   ├── _status_badge.html       # etiqueta colorida de status
 │   └── _priority_badge.html     # etiqueta colorida de prioridade
 ├── accounts/
-│   ├── base.html                # layout do login (cartão centralizado)
+│   ├── base.html                # layout do login (cartão + painel com ilustração)
 │   ├── login.html               # estende accounts/base.html
 │   ├── user_list.html           # estes três estendem tickets/base.html
 │   ├── user_form.html           # usado para criar e editar
@@ -151,18 +151,36 @@ Estrutura:
 
 ### 3.3 Login (`accounts/base.html`)
 
-Sem sidebar, sem header, sem menu e sem avisos: só o cartão centralizado.
+Sem sidebar, sem header, sem menu e sem avisos. Layout de dois lados: o cartão à esquerda e, à direita, um painel decorativo.
+
+```
+┌───────────────────────────────┬───────────────────────────────┐
+│                               │ ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ │
+│   ┌ [logo] Ticketo ───────┐   │ ░░░   ┌ #11 ─────────┐   ░░░░ │
+│   │ Entrar                │   │ ░░░ ┌ #12 ───────────┐   ░░░░ │
+│   │ …                     │   │ ░░░ │ (ilustração)   │   ░░░░ │
+│   └───────────────────────┘   │ ░░░ └────────────────┘ ✔ ░░░░ │
+│                               │ ░░░░░░░░░░ Carbono ░░░░░░░░░░ │
+└───────────────────────────────┴───────────────────────────────┘
+```
 
 ```django
 <main class="auth">
-  <div class="ticket auth-card">
-    <a class="brand" href="{% url 'home' %}">…</a>
-    {% block content %}{% endblock %}
+  <div class="auth-panel">
+    <div class="ticket auth-card">
+      <a class="brand" href="{% url 'home' %}">…</a>
+      {% block content %}{% endblock %}
+    </div>
+  </div>
+  <div class="auth-aside">
+    <img src="{% static 'assets/illustrations/login-aside.svg' %}" alt="" …>
   </div>
 </main>
 ```
 
-O logo no topo do cartão leva de volta à landing page.
+- O logo no topo do cartão leva de volta à landing page.
+- Lado direito (`.auth-aside`): fundo Carbono com textura de pontinhos (só CSS) e a ilustração `assets/illustrations/login-aside.svg`, uma pilha de canhotos de chamado. É decorativa: `alt=""` e nenhum texto que o usuário precise ler.
+- A partir de 960px a tela se divide em duas colunas iguais e o cartão fica centralizado na esquerda. Abaixo disso o painel some (só CSS) e fica só o cartão, no topo.
 
 ---
 
@@ -471,6 +489,7 @@ Os arquivos de marca que o site usa ficam em `static/assets/`:
 |          | `ticketo-stacked*.svg`, `ticketo-wordmark*.svg`, `png/`                             | Lockup empilhado, só o nome, PNGs         |
 | `icons/` | `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `icon-192/512.png`, `maskable-512.png`, `site.webmanifest` | Favicon, iOS e PWA |
 | `og/`    | `og-image.png` (1200×630)                                                           | Prévia de link (Open Graph / Twitter)     |
+| `illustrations/` | `login-aside.svg` (560×520, fundo transparente)                             | Lado direito do login ([§3.3](#33-login-accountsbasehtml)) |
 
 **Logo (`.brand`).** Aparece na sidebar da área logada (com `ticketo-symbol-white.svg`, por causa do fundo escuro), no header da landing page e das páginas de erro e no cartão do login. O CSS espera `.brand img` com 28 px. O `alt=""` é intencional: o texto "Ticketo" ao lado já nomeia o link.
 

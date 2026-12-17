@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 520" width="560" height="520" fill="none">
+  <!-- Ilustração do lado direito do login: pilha de canhotos de chamado.
+       Fundo transparente: o painel Carbono vem do CSS (.auth-aside). -->
+  <defs>
+    <!-- Canhoto 360x260 com recortes laterais na linha do picote (y = 110) -->
+    <mask id="stub" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="260">
+      <rect width="360" height="260" rx="14" fill="#fff"/>
+      <circle cx="0" cy="110" r="12" fill="#000"/>
+      <circle cx="360" cy="110" r="12" fill="#000"/>
+    </mask>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#1f1b2d" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+
+  <!-- Canhoto de trás (fantasma) -->
+  <g transform="translate(150 105) rotate(7)">
+    <rect width="360" height="260" mask="url(#stub)" fill="#fff" fill-opacity="0.16"/>
+  </g>
+
+  <!-- Canhoto do meio: #11, resolvido -->
+  <g transform="translate(118 138) rotate(-4)" filter="url(#shadow)">
+    <rect width="360" height="260" mask="url(#stub)" fill="#ece8fb"/>
+    <text x="28" y="40" fill="#4a2fbf" font-family="Consolas, 'Cascadia Mono', Menlo, monospace" font-size="14" font-weight="600">#11</text>
+    <rect x="232" y="22" width="100" height="26" rx="13" fill="#e1f5e8"/>
+    <circle cx="248" cy="35" r="4" fill="#2e9e57"/>
+    <text x="258" y="39.5" fill="#1c6b3a" font-family="'Segoe UI', Roboto, Arial, sans-serif" font-size="12" font-weight="600">Resolvido</text>
+  </g>
+
+  <!-- Canhoto da frente: #12, em andamento, com comentários -->
+  <g transform="translate(100 200)" filter="url(#shadow)">
+    <rect width="360" height="260" mask="url(#stub)" fill="#fff"/>
+
+    <text x="28" y="42" fill="#4a2fbf" font-family="Consolas, 'Cascadia Mono', Menlo, monospace" font-size="14" font-weight="600">#12</text>
+    <rect x="212" y="24" width="120" height="26" rx="13" fill="#fff3c4"/>
+    <circle cx="228" cy="37" r="4" fill="#e0a800"/>
+    <text x="238" y="41.5" fill="#7a5600" font-family="'Segoe UI', Roboto, Arial, sans-serif" font-size="12" font-weight="600">Em andamento</text>
+
+    <!-- título e metadados -->
+    <rect x="28" y="62" width="214" height="12" rx="6" fill="#1f1b2d"/>
+    <rect x="28" y="84" width="148" height="8" rx="4" fill="#c9c4d8"/>
+
+    <!-- picote -->
+    <line x1="24" y1="110" x2="336" y2="110" stroke="#c9c4d8" stroke-width="2" stroke-dasharray="6 5"/>
+
+    <!-- comentário do solicitante -->
+    <circle cx="42" cy="146" r="14" fill="#ece8fb"/>
+    <rect x="68" y="136" width="176" height="8" rx="4" fill="#d9d5e4"/>
+    <rect x="68" y="150" width="112" height="8" rx="4" fill="#d9d5e4"/>
+
+    <!-- comentário do atendente (destaque carbono) -->
+    <rect x="24" y="176" width="312" height="60" rx="10" fill="#ece8fb"/>
+    <circle cx="48" cy="206" r="14" fill="#4a2fbf"/>
+    <rect x="74" y="194" width="200" height="8" rx="4" fill="#a898ff"/>
+    <rect x="74" y="210" width="138" height="8" rx="4" fill="#a898ff"/>
+  </g>
+
+  <!-- Balão de conversa -->
+  <g filter="url(#shadow)">
+    <path d="M52 392h96a16 16 0 0 1 16 16v26a16 16 0 0 1-16 16H84l-18 16v-16H52a16 16 0 0 1-16-16v-26a16 16 0 0 1 16-16Z" fill="#fff"/>
+    <circle cx="78" cy="421" r="5" fill="#4a2fbf"/>
+    <circle cx="100" cy="421" r="5" fill="#4a2fbf" fill-opacity="0.6"/>
+    <circle cx="122" cy="421" r="5" fill="#4a2fbf" fill-opacity="0.3"/>
+  </g>
+
+  <!-- Selo de resolvido -->
+  <g filter="url(#shadow)">
+    <circle cx="452" cy="446" r="30" fill="#2e9e57" stroke="#fff" stroke-width="4"/>
+    <path d="m438 446 10 10 19-20" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

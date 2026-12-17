@@ -86,7 +86,7 @@ Convenções de resposta ([contracts.md §5.2](specs/contracts.md#52-convençõe
 - A raiz `/` é a **landing page pública** (`home`, `TemplateView` com `home.html`), sem redirect, para anônimo e logado. O logo (`.brand`) leva a ela em todos os layouts. Spec em [interfaces.md §4.0](specs/interfaces.md#40-landing-page).
 - `base.html` tem só o `<head>` (SEO, ícones, CSS) e `{% block body %}`, sem header nem `<main>`. Não há pasta de layouts: cada app tem seu `base.html` na própria pasta de templates. Spec em [interfaces.md §3](specs/interfaces.md#3-layouts).
   - `home.html`, `403.html` e `404.html` estendem `base.html` direto, com layout próprio.
-  - `accounts/base.html` é o layout do login (cartão centralizado); `accounts/login.html` o estende.
+  - `accounts/base.html` é o layout do login (cartão à esquerda, ilustração à direita); `accounts/login.html` o estende.
   - `tickets/base.html` é o layout da área logada (sidebar em cor de contraste). As páginas de `tickets/` e as telas de usuários (`accounts/user_*.html`) o estendem e preenchem `{% block content %}`.
   - Todos preenchem `{% block title %}`.
 - Etiquetas de status e prioridade vêm dos partials `_status_badge.html` e `_priority_badge.html`.

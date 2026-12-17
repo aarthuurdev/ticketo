@@ -1,7 +1,19 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block body %}
-  <main>
-    {% block content %}{% endblock %}
+  <main class="auth">
+    <div class="auth-panel">
+      <div class="ticket auth-card">
+        <a class="brand" href="{% url 'home' %}">
+          <img src="{% static 'assets/logo/ticketo-symbol.svg' %}" alt="" width="28" height="28">
+          Ticketo
+        </a>
+        {% block content %}{% endblock %}
+      </div>
+    </div>
+    <div class="auth-aside">
+      <img src="{% static 'assets/illustrations/login-aside.svg' %}" alt="" width="560" height="520">
+    </div>
   </main>
 {% endblock %}
