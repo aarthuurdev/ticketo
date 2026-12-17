@@ -82,8 +82,8 @@ Se houver dúvida entre "mais completo" e "mais simples", escolha o mais simples
 ### 1.1 Projeto e apps
 
 - [x] `django-admin startproject config .` (o `manage.py` fica na raiz)
-- [ ] `python manage.py startapp accounts` e `python manage.py startapp tickets`
-- [ ] Apagar `admin.py` e `tests.py` dos dois apps
+- [x] `python manage.py startapp accounts` e `python manage.py startapp tickets`
+- [x] Apagar `admin.py` e `tests.py` dos dois apps
 - [ ] Criar `tickets/fixtures/` (o JSON vem na Fase 2)
 
 ### 1.2 `config/settings.py` ([contracts.md §1](contracts.md#1-configuração-configsettingspy))
