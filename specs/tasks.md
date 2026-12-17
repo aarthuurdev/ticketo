@@ -17,10 +17,11 @@ Se houver dúvida entre "mais completo" e "mais simples", escolha o mais simples
 
 - [x] Especificações escritas (`specs/`)
 - [x] Assets de marca prontos (`static/assets/logo`, `static/assets/icons`, `static/assets/og`)
-- [x] CSS completo (`static/css/style.css`)
+- [x] CSS completo (`static/css/style.css`), menos a seção da sidebar (Fase 1.3) e a da landing (Fase 8.1)
 - [x] `README.md` e `AGENTS.md` escritos
-- [x] Projeto Django `core/` criado, com os apps `accounts` e `tickets` (Fases 0 e 1.1 prontas; 1.2 pronta)
-- [ ] Projeto ainda não é um repositório git
+- [x] Projeto Django `core/` criado, com os apps `accounts` e `tickets` (Fases 0, 1.1 e 1.2 prontas)
+- [x] Repositório git iniciado
+- [x] `base.html` com o `<head>` (SEO, ícones, CSS) e `{% block body %}`; falta o layout da área logada, `tickets/base.html` (Fase 1.3)
 
 ---
 
@@ -38,6 +39,8 @@ Se houver dúvida entre "mais completo" e "mais simples", escolha o mais simples
 10. **Estado vazio da lista.** Para mostrar "Abrir meu primeiro chamado" só a quem nunca abriu chamado, a view passa `has_any_tickets` no contexto.
 11. **Versão do Python.** A máquina tem Python 3.15; o Django 5.x pode não suportá-lo. Crie o venv com Python 3.12 ou 3.13.
 12. **Convenção de nomes:** código em inglês; textos para o usuário e caminhos de URL em português.
+13. **Um `<head>`, um layout por área.** `base.html` tem só o `<head>` (SEO, ícones, CSS) e `{% block body %}`. Não há pasta de layouts: cada app tem seu `base.html`. `tickets/base.html` é a área logada (sidebar em cor de contraste) e vale também para as telas de usuários; `accounts/base.html` é o login (cartão centralizado). `home.html`, `403.html` e `404.html` estendem `base.html` direto. Ver [interfaces.md §3](interfaces.md#3-layouts).
+14. **Links da sidebar entram junto com as rotas.** Cada link da sidebar é adicionado na fase em que a rota dele passa a existir; senão o `{% url %}` quebra com `NoReverseMatch`.
 
 ---
 
@@ -99,24 +102,31 @@ Se houver dúvida entre "mais completo" e "mais simples", escolha o mais simples
 - [x] `core/urls.py`: remover a rota `admin/` e o import do admin
 - [x] `python manage.py migrate` (cria as tabelas do `auth` e `sessions` no Postgres)
 
-### 1.3 Layout base ([interfaces.md §3](interfaces.md#3-layout-base-basehtml))
+### 1.3 Layouts ([interfaces.md §3](interfaces.md#3-layouts))
 
-- [ ] Criar `templates/` com `partials/`, `registration/`, `accounts/` e `tickets/`
-- [x] `templates/base.html`:
+- [ ] Criar `templates/` com `partials/`, `accounts/` e `tickets/` (sem `layouts/` nem `registration/`)
+- [x] `templates/base.html` (só o `<head>`, sem header nem `<main>`; [interfaces.md §3.1](interfaces.md#31-basehtml-só-o-head)):
   - [x] `{% load static %}`, `<html lang="pt-br">`, `<meta charset>`, `<meta name="viewport">`
   - [x] `<title>{% block title %}{% endblock %} · Ticketo</title>`
   - [x] Ícones e metadados de [interfaces.md §6](interfaces.md#6-marca-logo-ícones-e-metadados) colados no `<head>`
   - [x] `<link rel="stylesheet" href="{% static 'css/style.css' %}">`
-  - [ ] Header `.site-header > .container` com `.brand` (símbolo 28×28, `alt=""`) + "Ticketo", link para `home`
-  - [ ] `.site-nav`: "Chamados" e "Novo chamado" (logado); "Usuários" e "Categorias" (só `is_staff`); `aria-current="page"` no link ativo
-  - [ ] `.nav-user`: nome (`.nav-user__name`) e `.badge--staff` "Atendente" se `is_staff`
-  - [ ] "Sair": `<form method="post" action="{% url 'logout' %}">` + `{% csrf_token %}` + `<button class="nav-logout">`
-  - [ ] Anônimo vê só o logo e "Entrar"
+  - [x] `<body>{% block body %}{% endblock %}</body>`
+- [ ] `templates/tickets/base.html` (área logada; [interfaces.md §3.2](interfaces.md#32-área-logada-ticketsbasehtml)): estende `base.html` e preenche `{% block body %}`
+  - [ ] `.app-shell` com `<aside class="sidebar">` e `<main class="site-main">`
+  - [ ] Na sidebar: `.brand` com `ticketo-symbol-white.svg` (28×28, `alt=""`) + "Ticketo", link para `home`
+  - [ ] Na sidebar: `<nav class="site-nav">` vazio por enquanto (os links entram nas Fases 3, 4 e 7, junto com as rotas)
   - [ ] `<main class="site-main"><div class="container">` com `{% include "partials/_messages.html" %}` + `{% block content %}`
 - [ ] `partials/_messages.html`: `.messages` com `.message.message--{{ message.tags }}`
-- [x] Rota temporária (`TemplateView` com `base.html`) para conferir o layout
+- [ ] `static/css/style.css`, numa seção própria "Sidebar":
+  - [ ] Token Carbono claro (`#A898FF`) em `:root`
+  - [ ] `.app-shell` (sidebar à esquerda, conteúdo à direita) e `.sidebar` (fundo Tinta `#1F1B2D`, texto branco)
+  - [ ] Regras `.sidebar .brand`, `.sidebar .site-nav`, `.sidebar .nav-link` (ativo com Carbono claro), `.sidebar .nav-user` e `.sidebar .nav-logout`, com os links empilhados
+  - [ ] No celular (~375px), a sidebar vira uma barra no topo, só com CSS
+  - [ ] Listar `.app-shell` e `.sidebar` no vocabulário do cabeçalho do arquivo
+- [x] Rota temporária na raiz (`TemplateView`) para conferir o layout
+- [ ] Rota temporária: `path("", TemplateView.as_view(template_name="tickets/base.html"), name="home")`. O nome `home` já existe para o logo funcionar; na Fase 8.1 o template vira `home.html`
 
-**Pronto quando:** o `runserver` mostra o header com logo, o CSS e o favicon, conectado ao Postgres.
+**Pronto quando:** o `runserver` mostra a sidebar escura com o logo, o CSS e o favicon, conectado ao Postgres.
 
 ---
 
@@ -159,8 +169,10 @@ Se houver dúvida entre "mais completo" e "mais simples", escolha o mais simples
 
 ### 3.1 Login e logout
 
-- [ ] `core/urls.py`: `contas/login/` (`LoginView`, name `login`) e `contas/logout/` (`LogoutView`, name `logout`), sem incluir `django.contrib.auth.urls`
-- [ ] `registration/login.html`: `.auth > .ticket.auth-card`, erro geral (`.errorlist.nonfield`), `<input type="hidden" name="next">`, rodapé "Não tem conta? Peça a um atendente."
+- [ ] `core/urls.py`: `contas/login/` (`LoginView.as_view(template_name="accounts/login.html")`, name `login`) e `contas/logout/` (`LogoutView`, name `logout`), sem incluir `django.contrib.auth.urls`
+- [ ] `accounts/base.html` ([interfaces.md §3.3](interfaces.md#33-login-accountsbasehtml)): estende `base.html` e preenche `{% block body %}` com `<main class="auth">` > `.ticket.auth-card`, o `.brand` no topo (link para `home`) e `{% block content %}`; sem sidebar, header nem avisos
+- [ ] `accounts/login.html` ([interfaces.md §4.1](interfaces.md#41-login)): estende `accounts/base.html`; erro geral (`.errorlist.nonfield`), `<input type="hidden" name="next">`, rodapé `.auth-card__footer` "Não tem conta? Peça a um atendente."
+- [ ] `tickets/base.html`: pé da sidebar com `.nav-user`: nome (`.nav-user__name`), `.badge--staff` "Atendente" se `is_staff` e "Sair" (`<form method="post" action="{% url 'logout' %}">` + `{% csrf_token %}` + `<button class="nav-logout">`)
 
 ### 3.2 Área do atendente
 
@@ -176,7 +188,8 @@ Se houver dúvida entre "mais completo" e "mais simples", escolha o mais simples
 - [ ] `UserCreateView`: "Usuário <username> cadastrado.", redirect para a lista, sem fazer `login()` do usuário novo
 - [ ] `UserUpdateView`: ao editar a si mesmo, `is_staff` e `is_active` com `disabled=True` em `get_form`; "Usuário atualizado."
 - [ ] `UserPasswordView` com `SetPasswordForm(user=...)`: "Senha de <username> redefinida."; `update_session_auth_hash` se for a própria senha
-- [ ] Templates ([interfaces.md §4.5](interfaces.md#45-usuários-só-atendente)): `accounts/user_list.html`, `accounts/user_form.html`, `accounts/user_password.html`
+- [ ] Templates ([interfaces.md §4.5](interfaces.md#45-usuários-só-atendente)), estendendo `tickets/base.html` (área logada, não `accounts/base.html`): `accounts/user_list.html`, `accounts/user_form.html`, `accounts/user_password.html`
+- [ ] Sidebar (`tickets/base.html`): link "Usuários" (`accounts:user_list`), só se `is_staff`, com `aria-current="page"` quando ativo
 
 **Pronto quando:** o atendente entra, cadastra um solicitante e outro atendente, desativa e reativa uma conta e redefine uma senha; o solicitante cadastrado consegue entrar; conta desativada não entra.
 
@@ -187,7 +200,6 @@ Se houver dúvida entre "mais completo" e "mais simples", escolha o mais simples
 ### 4.1 Rotas e forms
 
 - [ ] `tickets/urls.py` (`app_name = "tickets"`): `chamados/`, `chamados/novo/`, `chamados/<int:pk>/`, `chamados/<int:pk>/editar/`
-- [ ] `core/urls.py`: remover a rota temporária da raiz (a rota `""` definitiva, `home`, vem na Fase 8.1)
 - [ ] `TicketForm(ModelForm)`: `title`, `category`, `priority`, `description`
 
 ### 4.2 Views (CBVs com `LoginRequiredMixin`)
@@ -199,6 +211,9 @@ Se houver dúvida entre "mais completo" e "mais simples", escolha o mais simples
 
 ### 4.3 Templates
 
+Os templates de `tickets/` estendem `tickets/base.html` e preenchem `{% block title %}` e `{% block content %}`.
+
+- [ ] Sidebar (`tickets/base.html`): links "Chamados" (`tickets:list`) e "Novo chamado" (`tickets:create`), com `aria-current="page"` no ativo
 - [ ] `partials/_status_badge.html` e `partials/_priority_badge.html`
 - [ ] `tickets/ticket_list.html` (simples): título "Meus chamados" / "Todos os chamados", tabela com etiquetas, `.ticket-id`, `|timesince`; colunas "Solicitante" e "Responsável" só para atendente
 - [ ] `tickets/ticket_form.html`: "Novo chamado" / "Editar chamado #N", campos na ordem da spec, "Salvar" e "Cancelar"
@@ -244,7 +259,8 @@ Se houver dúvida entre "mais completo" e "mais simples", escolha o mais simples
 - [ ] `CategoryListView` (`StaffRequiredMixin`): `annotate(ticket_count=Count("tickets"))`
 - [ ] `CategoryCreateView` / `CategoryUpdateView` (`StaffRequiredMixin`): "Categoria criada." / "Categoria atualizada."
 - [ ] `delete_category` (FBV, `@login_required` + `@require_POST`): `PermissionDenied` se `not is_staff`; trata `ProtectedError`; "Categoria <nome> excluída." / "A categoria <nome> tem chamados e não pode ser excluída."
-- [ ] Templates ([interfaces.md §4.6](interfaces.md#46-categorias-só-atendente)): `tickets/category_list.html` ("Excluir" só com `ticket_count == 0`, senão "em uso") e `tickets/category_form.html`
+- [ ] Templates ([interfaces.md §4.6](interfaces.md#46-categorias-só-atendente)), estendendo `tickets/base.html`: `tickets/category_list.html` ("Excluir" só com `ticket_count == 0`, senão "em uso") e `tickets/category_form.html`
+- [ ] Sidebar (`tickets/base.html`): link "Categorias" (`tickets:category_list`), só se `is_staff`, com `aria-current="page"` quando ativo
 
 **Pronto quando:** o atendente cria, renomeia e exclui uma categoria vazia; a categoria em uso não é excluída; o solicitante recebe 403.
 
@@ -254,17 +270,20 @@ Se houver dúvida entre "mais completo" e "mais simples", escolha o mais simples
 
 ### 8.1 Landing page ([interfaces.md §4.0](interfaces.md#40-landing-page))
 
-- [ ] `core/urls.py`: `path("", TemplateView.as_view(template_name="home.html"), name="home")` (pública, sem redirect)
-- [ ] `templates/home.html` estendendo `base.html`: `{% block title %}` "Chamados de suporte"
+- [ ] `core/urls.py`: trocar o template da rota `home` (temporária desde a Fase 1.3) para `home.html`: `path("", TemplateView.as_view(template_name="home.html"), name="home")` (pública, sem redirect)
+- [ ] `templates/home.html` estendendo `base.html` direto: `{% block title %}` "Chamados de suporte" e o layout próprio em `{% block body %}` (sem a sidebar)
+  - [ ] Header próprio `.site-header > .container`: `.brand` (link para `home`) e, para anônimo, link "Entrar" (`{% url 'login' %}`); logado vê só o logo
+  - [ ] Conteúdo em `<main class="site-main"><div class="container">`
   - [ ] `.hero` com `.eyebrow`, `h1`, texto de apoio e botão `.btn--primary`: anônimo → "Entrar" (`{% url 'login' %}`); logado → "Ir para meus chamados" (`{% url 'tickets:list' %}`)
   - [ ] "Como funciona": `.steps` com três `.step` ("Abra", "Acompanhe", "Resolva")
   - [ ] Para anônimo, texto `.muted` "Não tem conta? Peça a um atendente."
 - [ ] `static/css/style.css`: adicionar `.hero`, `.steps` e `.step` (e o que mais precisar) numa seção própria, e listar as classes novas no vocabulário do cabeçalho
-- [ ] `base.html`: conferir que o logo leva a `home` e que o anônimo vê só o logo e "Entrar"
+- [ ] Conferir que o logo leva a `home` em todos os layouts (landing, login, sidebar e páginas de erro)
 - [ ] Conferir no navegador, anônimo e logado, e no celular (~375px)
 
 ### 8.2 Páginas de erro ([interfaces.md §4.7](interfaces.md#47-páginas-de-erro))
 
+- [ ] Os dois estendem `base.html` direto, sem a sidebar (podem aparecer para anônimo): header simples `.site-header > .container` só com o `.brand` (link para `home`) e `<main class="site-main"><div class="container">`
 - [ ] `templates/403.html`: `.error-page`, `.error-page__code` "403", "Você não tem permissão para fazer isso." + link para a lista
 - [ ] `templates/404.html`: "404", "Página não encontrada." + link para a lista
 - [ ] Conferir com `DJANGO_DEBUG=0`, `ALLOWED_HOSTS = ["127.0.0.1", "localhost"]` e `runserver --insecure`
@@ -273,11 +292,11 @@ Se houver dúvida entre "mais completo" e "mais simples", escolha o mais simples
 
 - [ ] Todas as páginas usam só as classes de `style.css`
 - [ ] Cores das etiquetas conferem com a spec
-- [ ] Celular (DevTools, ~375px): tabelas rolam na horizontal, header quebra bem
-- [ ] Navegação só por teclado com foco visível
-- [ ] Favicon, apple-touch-icon e manifest sem 404 (aba Network)
+- [ ] Celular (DevTools, ~375px): tabelas rolam na horizontal, a sidebar vira barra no topo, o header da landing quebra bem
+- [ ] Navegação só por teclado com foco visível, inclusive na sidebar escura
+- [ ] Favicon, apple-touch-icon e manifest sem 404 (aba Network) na landing, no login, na área logada e nas páginas de erro
+- [ ] Landing, login e páginas de erro sem a sidebar; o `<head>` (título, ícones, Open Graph) igual em todos os layouts
 - [ ] Opcional: definir uma regra para `.page-title` (está no vocabulário do CSS, mas sem estilo)
-- [ ] Opcional: adicionar o token "Carbono claro" `#A898FF` ao CSS
 
 **Pronto quando:** `/` mostra a landing page para anônimo e logado, as páginas de erro aparecem com o visual do app e não há asset quebrado.
 
@@ -290,6 +309,8 @@ Sem testes automatizados, este roteiro é a conferência final. Use dois navegad
 ### 9.1 Usuários
 
 - [ ] Anônimo em `/` vê a landing page com o botão "Entrar", que leva ao login; logado vê "Ir para meus chamados"
+- [ ] A landing e o login não mostram a sidebar; o logo do cartão de login volta para `/`
+- [ ] Na sidebar, o solicitante vê "Chamados" e "Novo chamado"; o atendente vê também "Usuários" e "Categorias"
 - [ ] Anônimo em `/chamados/` e em `/chamados/usuarios/` é mandado para o login com `?next=`
 - [ ] Atendente cadastra o solicitante "joao" e o atendente "ana"
 - [ ] Atendente não consegue tirar o próprio perfil de atendente nem se desativar

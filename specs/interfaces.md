@@ -41,21 +41,22 @@ Todas as páginas são templates do Django renderizados no servidor. Não há Ja
 
 ```
 templates/
-├── base.html                    # layout comum
-├── home.html                    # landing page (rota /)
-├── 403.html                     # acesso negado
-├── 404.html                     # não encontrado
+├── base.html                    # só o <head> (SEO, ícones, CSS) + {% block body %}
+├── home.html                    # landing page (rota /); estende base.html
+├── 403.html                     # acesso negado; estende base.html
+├── 404.html                     # não encontrado; estende base.html
 ├── partials/
 │   ├── _messages.html           # avisos do messages framework
 │   ├── _status_badge.html       # etiqueta colorida de status
 │   └── _priority_badge.html     # etiqueta colorida de prioridade
-├── registration/
-│   └── login.html
 ├── accounts/
-│   ├── user_list.html
+│   ├── base.html                # layout do login (cartão centralizado)
+│   ├── login.html               # estende accounts/base.html
+│   ├── user_list.html           # estes três estendem tickets/base.html
 │   ├── user_form.html           # usado para criar e editar
 │   └── user_password.html
 └── tickets/
+    ├── base.html                # layout da área logada (sidebar, avisos, main)
     ├── ticket_list.html
     ├── ticket_form.html         # usado para criar e editar
     ├── ticket_detail.html
@@ -67,37 +68,101 @@ Estáticos: um único `static/css/style.css` e os arquivos de marca em `static/a
 
 ---
 
-## 3. Layout base (`base.html`)
+## 3. Layouts
 
-Todas as páginas estendem `base.html` e preenchem `{% block title %}` e `{% block content %}`.
+A landing page, o login, a área logada e as páginas de erro têm layouts diferentes. O que todas as páginas compartilham é só o `<head>`. Não há pasta de layouts: cada app tem o seu `base.html` dentro da própria pasta de templates.
+
+### 3.1 `base.html`: só o `<head>`
+
+`base.html` (na raiz de `templates/`) não tem header, menu nem `<main>`. Ele traz:
+
+- `<html lang="pt-br">`, `<meta charset>`, `<meta name="viewport">`
+- `<title>{% block title %}{% endblock %} · Ticketo</title>`
+- o CSS (`static/css/style.css`)
+- os ícones e metadados da [§6](#6-marca-logo-ícones-e-metadados), com `{% block og_title %}`
+- `<body>{% block body %}{% endblock %}</body>`
+
+Todas as páginas estendem `base.html`, direta ou indiretamente, e preenchem `{% block title %}`.
+
+| Layout            | Template            | Estende     | Usado por                                                        |
+| ----------------- | ------------------- | ----------- | ---------------------------------------------------------------- |
+| Landing page      | `home.html`         | `base.html` | `/` ([§4.0](#40-landing-page))                                   |
+| Páginas de erro   | `403.html`, `404.html` | `base.html` | erros com `DEBUG = False` ([§4.7](#47-páginas-de-erro))       |
+| Login             | `accounts/base.html`  | `base.html` | `accounts/login.html` ([§4.1](#41-login))                      |
+| Área logada       | `tickets/base.html`   | `base.html` | `tickets/*.html` e `accounts/user_*.html` (todas as rotas em `/chamados/`) |
+
+- `home.html`, `403.html` e `404.html` estendem `base.html` direto e preenchem `{% block body %}` com o próprio layout.
+- `accounts/base.html` e `tickets/base.html` preenchem `{% block body %}` e abrem um `{% block content %}`, que as páginas de cada área preenchem.
+- As telas de usuários ficam em `templates/accounts/`, mas estão na área logada (`/chamados/usuarios/`), então estendem `tickets/base.html`, não `accounts/base.html`.
+
+### 3.2 Área logada (`tickets/base.html`)
+
+Sidebar fixa à esquerda, em cor de contraste, e o conteúdo à direita.
 
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│ [logo] Ticketo  Chamados  Novo chamado  Usuários  Categorias     │
-│                                          ana [Atendente] [Sair] │
-├─────────────────────────────────────────────────────────────────┤
-│ ✔ Chamado #12 aberto.                                   (aviso) │
-├─────────────────────────────────────────────────────────────────┤
-│                                                                 │
-│                    {% block content %}                          │
-│                                                                 │
-└─────────────────────────────────────────────────────────────────┘
+┌──────────────────┬──────────────────────────────────────────────┐
+│ [logo] Ticketo   │ ✔ Chamado #12 aberto.                (aviso) │
+│                  ├──────────────────────────────────────────────┤
+│ Chamados         │                                              │
+│ Novo chamado     │                                              │
+│ Usuários         │             {% block content %}              │
+│ Categorias       │                                              │
+│                  │                                              │
+│ ──────────────── │                                              │
+│ ana [Atendente]  │                                              │
+│ Sair             │                                              │
+└──────────────────┴──────────────────────────────────────────────┘
 ```
 
-| Elemento        | Regra                                                                                  | Rota             |
-| --------------- | -------------------------------------------------------------------------------------- | ---------------- |
-| Logo "Ticketo"  | link para a landing page                                                               | `home`           |
-| "Chamados"      | só logado                                                                              | `tickets:list`   |
-| "Novo chamado"  | só logado                                                                              | `tickets:create` |
-| Nome do usuário | só logado; etiqueta "Atendente" se `user.is_staff`                                     | —                |
+| Elemento        | Regra                                                                                  | Rota                    |
+| --------------- | -------------------------------------------------------------------------------------- | ----------------------- |
+| Logo "Ticketo"  | link para a landing page                                                               | `home`                  |
+| "Chamados"      | sempre                                                                                 | `tickets:list`          |
+| "Novo chamado"  | sempre                                                                                 | `tickets:create`        |
 | "Usuários"      | só se `user.is_staff`                                                                  | `accounts:user_list`    |
 | "Categorias"    | só se `user.is_staff`                                                                  | `tickets:category_list` |
-| "Sair"          | botão dentro de `<form method="post">`                                                 | `logout`         |
-| Avisos          | `{% include "partials/_messages.html" %}`, cor por `message.tags` (`success`, `error`) | —                |
+| Nome do usuário | no pé da sidebar; etiqueta "Atendente" se `user.is_staff`                              | —                       |
+| "Sair"          | botão dentro de `<form method="post">`, no pé da sidebar                               | `logout`                |
+| Avisos          | `{% include "partials/_messages.html" %}`, cor por `message.tags` (`success`, `error`) | —                       |
 
-Anônimo vê só o logo e o link "Entrar" (`login`). O link da seção atual recebe `aria-current="page"`.
+Estrutura:
 
-O `<head>` do `base.html` traz os ícones e metadados da [§6](#6-marca-logo-ícones-e-metadados).
+```django
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="{% url 'home' %}">…</a>
+    <nav class="site-nav">…links .nav-link…</nav>
+    <div class="nav-user">…nome, etiqueta e form "Sair" (.nav-logout)…</div>
+  </aside>
+  <main class="site-main">
+    <div class="container">
+      {% include "partials/_messages.html" %}
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+</div>
+```
+
+- Todas as rotas que usam este layout exigem login, então não há versão para anônimo.
+- Cor da sidebar: fundo Tinta (`#1F1B2D`) e texto branco. Como é fundo escuro, o logo usa `ticketo-symbol-white.svg` e o link ativo usa Carbono claro (`#A898FF`), nunca Carbono ([§6](#6-marca-logo-ícones-e-metadados)).
+- O link da seção atual recebe `aria-current="page"`.
+- No celular (~375px), a sidebar vira uma barra no topo, acima do conteúdo, só com CSS (sem JavaScript).
+- CSS: classes novas `.app-shell` e `.sidebar`, numa seção própria do `style.css`. Dentro da sidebar, `.brand`, `.site-nav`, `.nav-link`, `.nav-user`, `.nav-user__name` e `.nav-logout` são reaproveitadas, com regras `.sidebar …` para o fundo escuro.
+
+### 3.3 Login (`accounts/base.html`)
+
+Sem sidebar, sem header, sem menu e sem avisos: só o cartão centralizado.
+
+```django
+<main class="auth">
+  <div class="ticket auth-card">
+    <a class="brand" href="{% url 'home' %}">…</a>
+    {% block content %}{% endblock %}
+  </div>
+</main>
+```
+
+O logo no topo do cartão leva de volta à landing page.
 
 ---
 
@@ -132,7 +197,10 @@ O `<head>` do `base.html` traz os ícones e metadados da [§6](#6-marca-logo-íc
 └────────────────────────────────────────────────────────────────┘
 ```
 
-- Estende `base.html` e usa a mesma tela para anônimo e logado; só o botão principal muda (ver abaixo). Não há redirect automático para quem está logado.
+- Estende `base.html` direto e preenche `{% block body %}` com um layout próprio: não tem a sidebar da área logada nem os avisos.
+- Header próprio (`.site-header > .container`): o logo (`.brand`, link para `home`) e, para anônimo, o link "Entrar" (`login`). Logado vê só o logo; a entrada é pelo botão principal.
+- Conteúdo dentro de `<main class="site-main"><div class="container">`.
+- Usa a mesma tela para anônimo e logado; só o botão principal muda (ver abaixo). Não há redirect automático para quem está logado.
 - A view é um `TemplateView`, sem lógica. O template só lê `user.is_authenticated`, que já vem no contexto.
 - Título (`{% block title %}`): "Chamados de suporte". `{% block og_title %}` não precisa ser sobrescrito.
 - Bloco principal (`.hero`): `.eyebrow` "Chamados de suporte", `h1` "Abra, acompanhe e resolva chamados em um só lugar.", texto de apoio e o botão principal.
@@ -152,14 +220,15 @@ O `<head>` do `base.html` traz os ícones e metadados da [§6](#6-marca-logo-íc
 |              |                           |
 | ------------ | ------------------------- |
 | URL          | `/contas/login/`          |
-| Template     | `registration/login.html` |
+| Template     | `accounts/login.html`     |
 | Acesso       | público                   |
 | Rotas usadas | `login` (GET e POST)      |
 
+- Estende `accounts/base.html` ([§3.3](#33-login-accountsbasehtml)) e preenche `{% block content %}`. O cartão (`.auth > .ticket.auth-card`) e o logo vêm do layout.
+- A `LoginView` recebe `template_name="accounts/login.html"` (não usa o caminho padrão `registration/login.html`).
 - Campos: usuário e senha (`AuthenticationForm` do Django).
 - Erro de credencial: mensagem do form acima dos campos.
 - Mantém o `next` em um `<input type="hidden">` para voltar à página que o usuário tentou abrir.
-- Layout de canhoto: `<div class="auth"><div class="ticket auth-card">…</div></div>`.
 - Rodapé do cartão (`.auth-card__footer`): "Não tem conta? Peça a um atendente." (sem link: não há cadastro público).
 
 ### 4.2 Lista de chamados
@@ -369,7 +438,7 @@ Os botões de status são gerados a partir de `transitions` no contexto; o templ
 | `403.html` | Ação não permitida em página GET, ou solicitante em tela do atendente             | "Você não tem permissão para fazer isso." + link para a lista |
 | `404.html` | Chamado inexistente ou de outra pessoa; usuário ou categoria inexistente          | "Página não encontrada." + link para a lista                  |
 
-Os dois estendem `base.html`. Só são usados com `DEBUG = False`; em desenvolvimento o Django mostra a página de debug.
+Os dois estendem `base.html` direto e preenchem `{% block body %}` com um layout próprio: um header simples (`.site-header > .container` só com o `.brand`, link para `home`) e `<main class="site-main"><div class="container">` com o `.error-page`. Não usam a sidebar, porque podem aparecer para anônimo. Só são usados com `DEBUG = False`; em desenvolvimento o Django mostra a página de debug.
 
 ---
 
@@ -397,13 +466,13 @@ Os arquivos de marca que o site usa ficam em `static/assets/`:
 
 | Pasta    | Arquivos principais                                                                 | Uso                                       |
 | -------- | ----------------------------------------------------------------------------------- | ----------------------------------------- |
-| `logo/`  | `ticketo-symbol.svg`, `ticketo-symbol-small.svg` (até ~32 px)                       | Símbolo; o principal vai no header        |
+| `logo/`  | `ticketo-symbol.svg`, `ticketo-symbol-small.svg` (até ~32 px)                       | Símbolo; vai na sidebar e nos headers     |
 |          | `ticketo-horizontal.svg`, `-white`, `-on-dark`, `-black`, `-mono-carbon`            | Lockup horizontal (símbolo + nome)        |
 |          | `ticketo-stacked*.svg`, `ticketo-wordmark*.svg`, `png/`                             | Lockup empilhado, só o nome, PNGs         |
 | `icons/` | `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `icon-192/512.png`, `maskable-512.png`, `site.webmanifest` | Favicon, iOS e PWA |
 | `og/`    | `og-image.png` (1200×630)                                                           | Prévia de link (Open Graph / Twitter)     |
 
-**Header.** O CSS espera `.brand img` com 28 px. O `alt=""` é intencional: o texto "Ticketo" ao lado já nomeia o link.
+**Logo (`.brand`).** Aparece na sidebar da área logada (com `ticketo-symbol-white.svg`, por causa do fundo escuro), no header da landing page e das páginas de erro e no cartão do login. O CSS espera `.brand img` com 28 px. O `alt=""` é intencional: o texto "Ticketo" ao lado já nomeia o link.
 
 ```django
 <a class="brand" href="{% url 'home' %}">
@@ -440,7 +509,7 @@ Os arquivos de marca que o site usa ficam em `static/assets/`:
 | Tinta         | `#1F1B2D` | Texto e wordmark                                     |
 | Papel         | `#F3F2F7` | Fundo padrão                                         |
 | Carbono suave | `#ECE8FB` | Áreas de destaque                                    |
-| Carbono claro | `#A898FF` | Só sobre fundo escuro (ainda não está no CSS)        |
+| Carbono claro | `#A898FF` | Só sobre fundo escuro: link ativo da sidebar (ainda não está no CSS) |
 
 **Regras de uso**
 

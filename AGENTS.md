@@ -83,8 +83,12 @@ Convenções de resposta ([contracts.md §5.2](specs/contracts.md#52-convençõe
 
 ## Templates e CSS
 
-- A raiz `/` é a **landing page pública** (`home`, `TemplateView` com `home.html`), sem redirect, para anônimo e logado. O logo do header leva a ela. Spec em [interfaces.md §4.0](specs/interfaces.md#40-landing-page).
-- Todos os templates estendem `base.html` e preenchem `{% block title %}` e `{% block content %}`.
+- A raiz `/` é a **landing page pública** (`home`, `TemplateView` com `home.html`), sem redirect, para anônimo e logado. O logo (`.brand`) leva a ela em todos os layouts. Spec em [interfaces.md §4.0](specs/interfaces.md#40-landing-page).
+- `base.html` tem só o `<head>` (SEO, ícones, CSS) e `{% block body %}`, sem header nem `<main>`. Não há pasta de layouts: cada app tem seu `base.html` na própria pasta de templates. Spec em [interfaces.md §3](specs/interfaces.md#3-layouts).
+  - `home.html`, `403.html` e `404.html` estendem `base.html` direto, com layout próprio.
+  - `accounts/base.html` é o layout do login (cartão centralizado); `accounts/login.html` o estende.
+  - `tickets/base.html` é o layout da área logada (sidebar em cor de contraste). As páginas de `tickets/` e as telas de usuários (`accounts/user_*.html`) o estendem e preenchem `{% block content %}`.
+  - Todos preenchem `{% block title %}`.
 - Etiquetas de status e prioridade vêm dos partials `_status_badge.html` e `_priority_badge.html`.
 - Os templates não repetem regras: botões de status saem de `transitions` e as permissões vêm de `can_*`, tudo calculado na view.
 - O CSS em `static/css/style.css` já está pronto. Use as classes do vocabulário no cabeçalho do arquivo e evite criar classes novas ou CSS inline. Se precisar de uma classe nova, adicione-a no `style.css`, na seção correspondente.

@@ -110,12 +110,11 @@ ticketo/
 │   ├── views.py
 │   └── fixtures/categories.json
 ├── templates/
-│   ├── base.html
+│   ├── base.html           # só o <head> (SEO, ícones, CSS)
 │   ├── home.html           # landing page (rota /)
 │   ├── partials/
-│   ├── registration/
-│   ├── accounts/
-│   └── tickets/
+│   ├── accounts/           # base.html: layout do login
+│   └── tickets/            # base.html: layout da área logada (sidebar)
 ├── static/
 │   ├── css/
 │   └── assets/

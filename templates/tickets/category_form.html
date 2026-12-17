@@ -1,0 +1,7 @@
+{% extends "tickets/base.html" %}
+
+{% block title %}{% if object %}Editar categoria{% else %}Nova categoria{% endif %}{% endblock %}
+
+{% block content %}
+  <h1>{% if object %}Editar categoria{% else %}Nova categoria{% endif %}</h1>
+{% endblock %}

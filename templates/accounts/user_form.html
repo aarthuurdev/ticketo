@@ -1,0 +1,7 @@
+{% extends "tickets/base.html" %}
+
+{% block title %}{% if object %}Editar usuário {{ object.username }}{% else %}Novo usuário{% endif %}{% endblock %}
+
+{% block content %}
+  <h1>{% if object %}Editar usuário {{ object.username }}{% else %}Novo usuário{% endif %}</h1>
+{% endblock %}

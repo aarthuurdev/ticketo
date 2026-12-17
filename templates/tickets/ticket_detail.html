@@ -1,0 +1,7 @@
+{% extends "tickets/base.html" %}
+
+{% block title %}Chamado #{{ object.pk }}{% endblock %}
+
+{% block content %}
+  <h1>#{{ object.pk }} {{ object.title }}</h1>
+{% endblock %}

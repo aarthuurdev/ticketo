@@ -1,0 +1,7 @@
+{% extends "tickets/base.html" %}
+
+{% block title %}{% if object %}Editar chamado #{{ object.pk }}{% else %}Novo chamado{% endif %}{% endblock %}
+
+{% block content %}
+  <h1>{% if object %}Editar chamado #{{ object.pk }}{% else %}Novo chamado{% endif %}</h1>
+{% endblock %}

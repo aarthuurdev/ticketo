@@ -234,7 +234,7 @@ Em `tickets/urls.py`, as rotas de categoria vêm antes de `chamados/<int:pk>/`. 
 
 #### `login` / `logout`
 
-Views prontas do Django (`auth_views.LoginView` e `auth_views.LogoutView`). Template: `registration/login.html`, escrito por nós (não o do Django). Não há página de registro: o app `accounts` só tem a tela de login, que usa a `LoginView` do Django, e a gestão de usuários feita por atendentes. Logout só aceita POST (padrão do Django 5). Conta inativa não entra.
+Views prontas do Django (`auth_views.LoginView` e `auth_views.LogoutView`). Template: `accounts/login.html`, escrito por nós, passado com `LoginView.as_view(template_name="accounts/login.html")` (não há pasta `templates/registration/`). Não há página de registro: o app `accounts` só tem a tela de login, que usa a `LoginView` do Django, e a gestão de usuários feita por atendentes. Logout só aceita POST (padrão do Django 5). Conta inativa não entra.
 
 #### `tickets:list`
 
