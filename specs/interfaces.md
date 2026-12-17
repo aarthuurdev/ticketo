@@ -9,7 +9,12 @@ Todas as páginas são templates do Django renderizados no servidor. Não há Ja
 ## 1. Mapa de navegação
 
 ```
- anônimo ──────▶ ┌──────────────┐
+ qualquer um ──▶ ┌──────────────┐
+                 │ Landing  (/) │   (pública; logado vê "Ir para meus chamados")
+                 └──────┬───────┘
+                        │ "Entrar"
+                        ▼
+                 ┌──────────────┐
                  │    Login     │   (não há cadastro público)
                  └──────┬───────┘
                         │ login ok
@@ -37,6 +42,7 @@ Todas as páginas são templates do Django renderizados no servidor. Não há Ja
 ```
 templates/
 ├── base.html                    # layout comum
+├── home.html                    # landing page (rota /)
 ├── 403.html                     # acesso negado
 ├── 404.html                     # não encontrado
 ├── partials/
@@ -80,7 +86,7 @@ Todas as páginas estendem `base.html` e preenchem `{% block title %}` e `{% blo
 
 | Elemento        | Regra                                                                                  | Rota             |
 | --------------- | -------------------------------------------------------------------------------------- | ---------------- |
-| Logo "Ticketo"  | link para a lista                                                                      | `tickets:list`   |
+| Logo "Ticketo"  | link para a landing page                                                               | `home`           |
 | "Chamados"      | só logado                                                                              | `tickets:list`   |
 | "Novo chamado"  | só logado                                                                              | `tickets:create` |
 | Nome do usuário | só logado; etiqueta "Atendente" se `user.is_staff`                                     | —                |
@@ -89,13 +95,57 @@ Todas as páginas estendem `base.html` e preenchem `{% block title %}` e `{% blo
 | "Sair"          | botão dentro de `<form method="post">`                                                 | `logout`         |
 | Avisos          | `{% include "partials/_messages.html" %}`, cor por `message.tags` (`success`, `error`) | —                |
 
-Anônimo vê só o logo e o link "Entrar". O link da seção atual recebe `aria-current="page"`.
+Anônimo vê só o logo e o link "Entrar" (`login`). O link da seção atual recebe `aria-current="page"`.
 
 O `<head>` do `base.html` traz os ícones e metadados da [§6](#6-marca-logo-ícones-e-metadados).
 
 ---
 
 ## 4. Páginas
+
+### 4.0 Landing page
+
+|              |                                                |
+| ------------ | ---------------------------------------------- |
+| URL          | `/`                                            |
+| Template     | `home.html`                                    |
+| Acesso       | público (anônimo e logado)                     |
+| Rotas usadas | `home`, `login`, `tickets:list`                |
+
+```
+┌────────────────────────────────────────────────────────────────┐
+│ [logo] Ticketo                                       Entrar    │
+├────────────────────────────────────────────────────────────────┤
+│  CHAMADOS DE SUPORTE                                           │
+│  Abra, acompanhe e resolva chamados em um só lugar.            │
+│  Descreva o problema, converse com o atendente e confirme      │
+│  quando estiver tudo certo.                                    │
+│                                   [Entrar]                     │
+│                                                                │
+│  Como funciona                                                 │
+│  ┌ 1. Abra ──────┐ ┌ 2. Acompanhe ──┐ ┌ 3. Resolva ──────┐     │
+│  │ Descreva o    │ │ Um atendente   │ │ Confirme e feche,│     │
+│  │ problema.     │ │ assume e comenta│ │ ou reabra.       │     │
+│  └───────────────┘ └────────────────┘ └──────────────────┘     │
+│                                                                │
+│  Não tem conta? Peça a um atendente.                           │
+└────────────────────────────────────────────────────────────────┘
+```
+
+- Estende `base.html` e usa a mesma tela para anônimo e logado; só o botão principal muda (ver abaixo). Não há redirect automático para quem está logado.
+- A view é um `TemplateView`, sem lógica. O template só lê `user.is_authenticated`, que já vem no contexto.
+- Título (`{% block title %}`): "Chamados de suporte". `{% block og_title %}` não precisa ser sobrescrito.
+- Bloco principal (`.hero`): `.eyebrow` "Chamados de suporte", `h1` "Abra, acompanhe e resolva chamados em um só lugar.", texto de apoio e o botão principal.
+- Botão principal (`.btn .btn--primary`):
+
+  | Quem vê   | Texto                  | Rota           |
+  | --------- | ---------------------- | -------------- |
+  | anônimo   | "Entrar"               | `login`        |
+  | logado    | "Ir para meus chamados" | `tickets:list` |
+
+- "Como funciona" (`.steps`): três passos (`.step`) numerados: "Abra" (o solicitante descreve o problema), "Acompanhe" (um atendente assume e conversa por comentários), "Resolva" (o solicitante confirma e fecha, ou reabre se o problema voltar).
+- Para anônimo, um texto final (`.muted`): "Não tem conta? Peça a um atendente." (sem link: não há cadastro público).
+- Sem imagens novas nem JavaScript. Se usar o logo, use os SVGs de `static/assets/logo/` ([§6](#6-marca-logo-ícones-e-metadados)).
 
 ### 4.1 Login
 
@@ -356,7 +406,7 @@ Os arquivos de marca que o site usa ficam em `static/assets/`:
 **Header.** O CSS espera `.brand img` com 28 px. O `alt=""` é intencional: o texto "Ticketo" ao lado já nomeia o link.
 
 ```django
-<a class="brand" href="{% url 'tickets:list' %}">
+<a class="brand" href="{% url 'home' %}">
   <img src="{% static 'assets/logo/ticketo-symbol.svg' %}" alt="" width="28" height="28">
   Ticketo
 </a>

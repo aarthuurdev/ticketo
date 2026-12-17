@@ -145,7 +145,7 @@ python manage.py createsuperuser
 python manage.py runserver
 ```
 
-Acesse <http://127.0.0.1:8000/>, entre com o atendente criado e cadastre os demais usuários em **Usuários**.
+Acesse <http://127.0.0.1:8000/> (landing page), clique em **Entrar** com o atendente criado e cadastre os demais usuários em **Usuários**.
 
 ## Documentação
 

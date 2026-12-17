@@ -59,6 +59,7 @@ As regras detalhadas de cada transição estão em [contracts.md](contracts.md#3
 
 **Dentro do escopo**
 
+- Landing page pública na raiz (`/`), apresentando o Ticketo e levando ao login
 - Login e logout
 - Atendentes cadastram e editam usuários (inclusive outros atendentes) e desativam contas
 - Abrir, listar, ver e editar chamados
@@ -110,6 +111,7 @@ ticketo/
 │   └── fixtures/categories.json
 ├── templates/
 │   ├── base.html
+│   ├── home.html           # landing page (rota /)
 │   ├── partials/
 │   ├── registration/
 │   ├── accounts/
@@ -137,6 +139,7 @@ Cada fase termina com algo funcionando no navegador e introduz poucos conceitos 
 | 5. Interação             | Comentários, assumir chamado, mudar status                             | FBVs com `require_POST`, messages, regras de negócio no model       |
 | 6. Listagem completa     | Filtros, busca e paginação                                             | QuerySets, `Q`, `Paginator`, query string                           |
 | 7. Categorias            | Atendente cria, renomeia e exclui categorias                           | `annotate`, `on_delete=PROTECT`, `ProtectedError`                   |
+| 8. Landing e acabamento  | Landing page pública em `/`, páginas de erro e revisão visual         | `TemplateView`, contexto de `user` no template, `{% url %}`         |
 
 ## Definição de pronto
 

@@ -107,7 +107,7 @@ Se houver dúvida entre "mais completo" e "mais simples", escolha o mais simples
   - [x] `<title>{% block title %}{% endblock %} · Ticketo</title>`
   - [x] Ícones e metadados de [interfaces.md §6](interfaces.md#6-marca-logo-ícones-e-metadados) colados no `<head>`
   - [x] `<link rel="stylesheet" href="{% static 'css/style.css' %}">`
-  - [ ] Header `.site-header > .container` com `.brand` (símbolo 28×28, `alt=""`) + "Ticketo", link para `tickets:list`
+  - [ ] Header `.site-header > .container` com `.brand` (símbolo 28×28, `alt=""`) + "Ticketo", link para `home`
   - [ ] `.site-nav`: "Chamados" e "Novo chamado" (logado); "Usuários" e "Categorias" (só `is_staff`); `aria-current="page"` no link ativo
   - [ ] `.nav-user`: nome (`.nav-user__name`) e `.badge--staff` "Atendente" se `is_staff`
   - [ ] "Sair": `<form method="post" action="{% url 'logout' %}">` + `{% csrf_token %}` + `<button class="nav-logout">`
@@ -187,7 +187,7 @@ Se houver dúvida entre "mais completo" e "mais simples", escolha o mais simples
 ### 4.1 Rotas e forms
 
 - [ ] `tickets/urls.py` (`app_name = "tickets"`): `chamados/`, `chamados/novo/`, `chamados/<int:pk>/`, `chamados/<int:pk>/editar/`
-- [ ] `core/urls.py`: `path("", RedirectView.as_view(pattern_name="tickets:list"))`; remover a rota temporária
+- [ ] `core/urls.py`: remover a rota temporária da raiz (a rota `""` definitiva, `home`, vem na Fase 8.1)
 - [ ] `TicketForm(ModelForm)`: `title`, `category`, `priority`, `description`
 
 ### 4.2 Views (CBVs com `LoginRequiredMixin`)
@@ -250,15 +250,26 @@ Se houver dúvida entre "mais completo" e "mais simples", escolha o mais simples
 
 ---
 
-## Fase 8 — Páginas de erro e acabamento
+## Fase 8 — Landing page, páginas de erro e acabamento
 
-### 8.1 Páginas de erro ([interfaces.md §4.7](interfaces.md#47-páginas-de-erro))
+### 8.1 Landing page ([interfaces.md §4.0](interfaces.md#40-landing-page))
+
+- [ ] `core/urls.py`: `path("", TemplateView.as_view(template_name="home.html"), name="home")` (pública, sem redirect)
+- [ ] `templates/home.html` estendendo `base.html`: `{% block title %}` "Chamados de suporte"
+  - [ ] `.hero` com `.eyebrow`, `h1`, texto de apoio e botão `.btn--primary`: anônimo → "Entrar" (`{% url 'login' %}`); logado → "Ir para meus chamados" (`{% url 'tickets:list' %}`)
+  - [ ] "Como funciona": `.steps` com três `.step` ("Abra", "Acompanhe", "Resolva")
+  - [ ] Para anônimo, texto `.muted` "Não tem conta? Peça a um atendente."
+- [ ] `static/css/style.css`: adicionar `.hero`, `.steps` e `.step` (e o que mais precisar) numa seção própria, e listar as classes novas no vocabulário do cabeçalho
+- [ ] `base.html`: conferir que o logo leva a `home` e que o anônimo vê só o logo e "Entrar"
+- [ ] Conferir no navegador, anônimo e logado, e no celular (~375px)
+
+### 8.2 Páginas de erro ([interfaces.md §4.7](interfaces.md#47-páginas-de-erro))
 
 - [ ] `templates/403.html`: `.error-page`, `.error-page__code` "403", "Você não tem permissão para fazer isso." + link para a lista
 - [ ] `templates/404.html`: "404", "Página não encontrada." + link para a lista
 - [ ] Conferir com `DJANGO_DEBUG=0`, `ALLOWED_HOSTS = ["127.0.0.1", "localhost"]` e `runserver --insecure`
 
-### 8.2 Revisão visual ([interfaces.md §5](interfaces.md#5-visual))
+### 8.3 Revisão visual ([interfaces.md §5](interfaces.md#5-visual))
 
 - [ ] Todas as páginas usam só as classes de `style.css`
 - [ ] Cores das etiquetas conferem com a spec
@@ -268,7 +279,7 @@ Se houver dúvida entre "mais completo" e "mais simples", escolha o mais simples
 - [ ] Opcional: definir uma regra para `.page-title` (está no vocabulário do CSS, mas sem estilo)
 - [ ] Opcional: adicionar o token "Carbono claro" `#A898FF` ao CSS
 
-**Pronto quando:** as páginas de erro aparecem com o visual do app e não há asset quebrado.
+**Pronto quando:** `/` mostra a landing page para anônimo e logado, as páginas de erro aparecem com o visual do app e não há asset quebrado.
 
 ---
 
@@ -278,6 +289,7 @@ Sem testes automatizados, este roteiro é a conferência final. Use dois navegad
 
 ### 9.1 Usuários
 
+- [ ] Anônimo em `/` vê a landing page com o botão "Entrar", que leva ao login; logado vê "Ir para meus chamados"
 - [ ] Anônimo em `/chamados/` e em `/chamados/usuarios/` é mandado para o login com `?next=`
 - [ ] Atendente cadastra o solicitante "joao" e o atendente "ana"
 - [ ] Atendente não consegue tirar o próprio perfil de atendente nem se desativar

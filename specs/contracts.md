@@ -193,11 +193,11 @@ As telas de usuários e de categorias são só para atendentes.
 
 ### 5.1 Mapa
 
-`core/urls.py` declara o redirect da raiz, `contas/login/` e `contas/logout/` (views prontas do Django, sem incluir `django.contrib.auth.urls`, que traria rotas de senha sem template), inclui `accounts.urls` em `chamados/usuarios/` e `tickets.urls` na raiz. Não há rota `admin/`.
+`core/urls.py` declara a landing page da raiz (`home`), `contas/login/` e `contas/logout/` (views prontas do Django, sem incluir `django.contrib.auth.urls`, que traria rotas de senha sem template), inclui `accounts.urls` em `chamados/usuarios/` e `tickets.urls` na raiz. Não há rota `admin/`.
 
 | Método    | URL                            | Nome                    | View                            | Acesso                       |
 | --------- | ------------------------------ | ----------------------- | ------------------------------- | ---------------------------- |
-| GET       | `/`                            | —                       | `RedirectView` → `tickets:list` | público                      |
+| GET       | `/`                            | `home`                  | `TemplateView` (`home.html`)    | público                      |
 | GET, POST | `/contas/login/`               | `login`                 | `auth_views.LoginView`          | público                      |
 | POST      | `/contas/logout/`              | `logout`                | `auth_views.LogoutView`         | logado                       |
 | GET       | `/chamados/`                   | `tickets:list`          | `TicketListView` (CBV)          | logado                       |

@@ -83,6 +83,7 @@ Convenções de resposta ([contracts.md §5.2](specs/contracts.md#52-convençõe
 
 ## Templates e CSS
 
+- A raiz `/` é a **landing page pública** (`home`, `TemplateView` com `home.html`), sem redirect, para anônimo e logado. O logo do header leva a ela. Spec em [interfaces.md §4.0](specs/interfaces.md#40-landing-page).
 - Todos os templates estendem `base.html` e preenchem `{% block title %}` e `{% block content %}`.
 - Etiquetas de status e prioridade vêm dos partials `_status_badge.html` e `_priority_badge.html`.
 - Os templates não repetem regras: botões de status saem de `transitions` e as permissões vêm de `can_*`, tudo calculado na view.
