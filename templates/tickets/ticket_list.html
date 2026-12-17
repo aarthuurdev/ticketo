@@ -1,7 +1,62 @@
 {% extends "tickets/base.html" %}
 
-{% block title %}Chamados{% endblock %}
+{% block title %}{% if user.is_staff %}Todos os chamados{% else %}Meus chamados{% endif %}{% endblock %}
 
 {% block content %}
-  <h1>Chamados</h1>
+  <header class="page-header">
+    <h1 class="page-title">{% if user.is_staff %}Todos os chamados{% else %}Meus chamados{% endif %}</h1>
+    <a class="btn btn--primary" href="{% url 'tickets:create' %}">
+      <span aria-hidden="true">+</span> Novo chamado
+    </a>
+  </header>
+
+  <form class="filters" method="get" action="{% url 'tickets:list' %}">
+    {{ filter_form }}
+    <button class="btn btn--secondary" type="submit">Filtrar</button>
+    <a class="btn btn--quiet" href="{% url 'tickets:list' %}">Limpar</a>
+  </form>
+
+  {% if tickets %}
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">Título</th>
+            <th scope="col">Categoria</th>
+            <th scope="col">Prioridade</th>
+            <th scope="col">Status</th>
+            {% if user.is_staff %}
+              <th scope="col">Solicitante</th>
+              <th scope="col">Responsável</th>
+            {% endif %}
+            <th scope="col">Atualizado</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for ticket in tickets %}
+            <tr>
+              <td><span class="ticket-id">#{{ ticket.pk }}</span></td>
+              <td><a href="{% url 'tickets:detail' ticket.pk %}">{{ ticket.title }}</a></td>
+              <td>{{ ticket.category }}</td>
+              <td>{% include "partials/_priority_badge.html" %}</td>
+              <td>{% include "partials/_status_badge.html" %}</td>
+              {% if user.is_staff %}
+                <td>{{ ticket.requester.get_username }}</td>
+                <td>{{ ticket.assignee.get_username|default:"—" }}</td>
+              {% endif %}
+              <td class="cell-muted">há {{ ticket.updated_at|timesince }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <p>Nenhum chamado encontrado.</p>
+      {% if not user.is_staff and not has_any_tickets %}
+        <a class="btn btn--primary" href="{% url 'tickets:create' %}">Abrir meu primeiro chamado</a>
+      {% endif %}
+    </div>
+  {% endif %}
 {% endblock %}
