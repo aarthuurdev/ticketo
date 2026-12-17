@@ -1,3 +1,58 @@
-{% extends "tickets/base.html" %} {% block title %}Usuários{% endblock %} {% block content %}
-<h1>Usuários</h1>
+{% extends "tickets/base.html" %}
+
+{% block title %}Usuários{% endblock %}
+
+{% block content %}
+  <header class="page-header">
+    <h1 class="page-title">Usuários</h1>
+    <a class="btn btn--primary" href="{% url 'accounts:user_create' %}">
+      <span aria-hidden="true">+</span> Novo usuário
+    </a>
+  </header>
+
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th scope="col">Usuário</th>
+          <th scope="col">E-mail</th>
+          <th scope="col">Perfil</th>
+          <th scope="col">Conta</th>
+          <th scope="col">Último acesso</th>
+          <th scope="col"><span class="visually-hidden">Ações</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for account in users %}
+          <tr>
+            <td>{{ account.username }}</td>
+            <td>{{ account.email }}</td>
+            <td>
+              {% if account.is_staff %}
+                <span class="badge badge--staff">Atendente</span>
+              {% else %}
+                Solicitante
+              {% endif %}
+            </td>
+            <td>
+              {% if account.is_active %}
+                Ativa
+              {% else %}
+                <span class="muted">Inativa</span>
+              {% endif %}
+            </td>
+            <td class="cell-muted">
+              {% if account.last_login %}há {{ account.last_login|timesince }}{% else %}nunca{% endif %}
+            </td>
+            <td>
+              <div class="row-actions">
+                <a href="{% url 'accounts:user_update' account.pk %}">Editar</a>
+                <a href="{% url 'accounts:user_password' account.pk %}">Senha</a>
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
 {% endblock %}
