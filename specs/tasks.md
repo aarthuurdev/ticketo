@@ -45,21 +45,21 @@ Se houver dúvida entre "mais completo" e "mais simples", escolha o mais simples
 
 ### 0.1 Repositório
 
-- [ ] `git init`
-- [ ] Criar `.gitignore`:
-  - [ ] `brand/` (a pasta de marca não vai para o git)
-  - [ ] `.env`
-  - [ ] `.venv/`, `__pycache__/`, `*.pyc`
-  - [ ] `staticfiles/`
-- [ ] Primeiro commit com `specs/`, `static/`, `README.md`, `AGENTS.md` e `.gitignore`
-- [ ] Conferir com `git status` que `brand/` não aparece
+- [x] `git init`
+- [x] Criar `.gitignore`:
+- [x] `brand/` (a pasta de marca não vai para o git)
+- [x] `.env`
+- [x] `.venv/`, `__pycache__/`, `*.pyc`
+- [x] `staticfiles/`
+- [x] Primeiro commit com `specs/`, `static/`, `README.md`, `AGENTS.md` e `.gitignore`
+- [x] Conferir com `git status` que `brand/` não aparece
 
 ### 0.2 Python
 
-- [ ] Criar o venv com Python 3.12 ou 3.13: `py -3.13 -m venv .venv` (Windows) e ativá-lo
-- [ ] `pip install "Django>=5.2,<6" "psycopg[binary]>=3.2"`
-- [ ] `pip freeze > requirements.txt`
-- [ ] Verificar: `python -m django --version`
+- [x] Criar o venv com Python 3.12 ou 3.13: `py -3.13 -m venv .venv` (Windows) e ativá-lo
+- [x] `pip install "Django>=5.2,<6" "psycopg[binary]>=3.2"`
+- [x] `pip freeze > requirements.txt`
+- [x] Verificar: `python -m django --version`
 
 ### 0.3 PostgreSQL ([contracts.md §1.1](contracts.md#11-banco-de-dados-postgresql))
 
